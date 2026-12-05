@@ -1,0 +1,49 @@
+2026.12.05 11:29:14 INFO  Started: Metals version 1.6.9 in folders 'D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' for client Visual Studio Code 1.149.0.
+2026.12.05 11:29:14 INFO  Memory monitor started
+2026.12.05 11:29:17 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.05 11:29:23 INFO  Running List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, setup-ide, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.05 11:29:23 INFO  Attempting to connect to the build server...
+2026.12.05 11:29:23 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.05 11:29:23 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.05 11:29:27 INFO  BSP server: Starting compilation server
+2026.12.05 11:29:35 INFO  time: Connected to build server in 12s
+2026.12.05 11:29:35 INFO  Connected to Build server: scala-cli v1.15.0
+2026.12.05 11:29:36 INFO  Created report: Optional.empty
+2026.12.05 11:29:36 INFO  Empty build targets. Expected at least one build target identifier. (full report at: "D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.metals\.reports\bloop\2026-12-05\r_Empty build targets...._11-29-36-285.md")
+2026.12.05 11:29:36 INFO  Empty build targets. Expected at least one build target identifier. (full report at: "D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.metals\.reports\bloop\2026-12-05\r_Empty build targets...._11-29-36-285.md")
+2026.12.05 11:29:36 INFO  Empty build targets. Expected at least one build target identifier. (full report at: "D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.metals\.reports\bloop\2026-12-05\r_Empty build targets...._11-29-36-285.md")
+2026.12.05 11:29:36 INFO  Empty build targets. Expected at least one build target identifier. (full report at: "D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.metals\.reports\bloop\2026-12-05\r_Empty build targets...._11-29-36-285.md")
+2026.12.05 11:29:35 INFO  time: Imported build in 0.74s
+2026.12.05 11:29:36 INFO  compiling our bako_249a5d7ba7 (1 scala source)
+2026.12.05 11:29:40 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.05 11:29:40 INFO  time: indexed workspace in 5s
+2026.12.05 11:29:40 WARN  no build target for: D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala
+2026.12.05 11:29:41 WARN  no build target for: D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala
+2026.12.05 11:29:40 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:29:45 INFO  time: code lens generation in 3.97s
+2026.12.05 11:31:19 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:31:19 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:31:19 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:31:21 WARN  no build target for: D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala
+2026.12.05 11:31:22 INFO  time: code lens generation in 3.09s
+2026.12.05 11:31:27 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:31:27 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:31:27 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:33:12 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:33:12 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:33:12 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:33:14 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:33:19 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:05 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:47 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:51 WARN  no build target for: D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala
+2026.12.05 11:34:51 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:51 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:51 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:34:51 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:35:06 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:39:02 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 11:59:45 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.05 12:00:00 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 05, 2026 12:02:37 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
