@@ -47,3 +47,398 @@
 2026.12.05 12:00:00 INFO  no build target found for D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
 Dec 05, 2026 12:02:37 PM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
 INFO: Unsupported notification method: $/setTrace
+2026.12.09 05:57:44 INFO  Started: Metals version 1.6.9 in folders 'D:\2 Kodingan\Our-Bako' for client Visual Studio Code 1.149.1.
+2026.12.09 05:57:44 INFO  Memory monitor started
+2026.12.09 05:57:48 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 05:57:48 INFO  Attempting to connect to the build server...
+2026.12.09 05:57:48 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 05:57:48 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.connect$1(BspConnector.scala:185)
+	at scala.meta.internal.bsp.BspConnector.connect(BspConnector.scala:260)
+	at scala.meta.internal.metals.ConnectionProvider$Connect$.$anonfun$createSession$7(ConnectionProvider.scala:586)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.connect$1(BspConnector.scala:185)
+	at scala.meta.internal.bsp.BspConnector.connect(BspConnector.scala:260)
+	at scala.meta.internal.metals.ConnectionProvider$Connect$.$anonfun$createSession$7(ConnectionProvider.scala:586)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 05:57:48 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 05:58:44 INFO  Shutting down server
+2026.12.09 05:58:44 INFO  Memory monitor stopped
+2026.12.09 05:58:44 INFO  shutting down Metals
+2026.12.09 05:58:44 INFO  Exiting server
+2026.12.09 05:58:56 INFO  Started: Metals version 1.6.9 in folders 'D:\2 Kodingan\Our-Bako' for client Visual Studio Code 1.149.1.
+2026.12.09 05:58:56 INFO  Memory monitor started
+2026.12.09 05:58:57 WARN  Using H2 2.5.250 which is newer than the version Flyway has been verified with. The latest verified version of H2 is 2.3.232.
+2026.12.09 05:58:58 INFO  Attempting to connect to the build server...
+2026.12.09 05:58:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 05:58:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.connect$1(BspConnector.scala:185)
+	at scala.meta.internal.bsp.BspConnector.connect(BspConnector.scala:260)
+	at scala.meta.internal.metals.ConnectionProvider$Connect$.$anonfun$createSession$7(ConnectionProvider.scala:586)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.bsp.BspServers.newServer(BspServers.scala:167)
+	at scala.meta.internal.bsp.BspConnector.connect$1(BspConnector.scala:185)
+	at scala.meta.internal.bsp.BspConnector.connect(BspConnector.scala:260)
+	at scala.meta.internal.metals.ConnectionProvider$Connect$.$anonfun$createSession$7(ConnectionProvider.scala:586)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:503)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 05:58:57 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 05:59:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 05:59:58 WARN  Retrying connection to the build server scala-cli
+2026.12.09 05:59:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 05:59:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 05:59:58 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 06:00:00 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:00:10 WARN  no build target for: D:\2 Kodingan\Our-Bako\main.scala
+Dec 09, 2026 6:00:10 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 1
+2026.12.09 06:00:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:00:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:00:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 09, 2026 6:00:10 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:00:10 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 5
+2026.12.09 06:00:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 09, 2026 6:00:10 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 6
+2026.12.09 06:00:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:00:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 06:00:58 WARN  Retrying connection to the build server scala-cli
+2026.12.09 06:00:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 06:00:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 06:00:58 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 06:01:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 06:01:58 WARN  Retrying connection to the build server scala-cli
+2026.12.09 06:01:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 06:01:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 06:01:58 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 06:02:08 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:02:14 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 09, 2026 6:02:38 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:02:40 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:02:41 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:02:42 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 06:02:43 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:02:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 06:02:58 WARN  Retrying connection to the build server scala-cli
+2026.12.09 06:02:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 06:02:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 06:02:58 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+Dec 09, 2026 6:02:58 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:02:59 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:03:00 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+Dec 09, 2026 6:03:01 AM org.eclipse.lsp4j.jsonrpc.services.GenericEndpoint notify
+INFO: Unsupported notification method: $/setTrace
+2026.12.09 06:03:02 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:03:04 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:03:09 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:03:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 06:03:58 WARN  Retrying connection to the build server scala-cli
+2026.12.09 06:03:58 INFO  Running BSP server List(C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE, bsp, --json-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json, --json-launcher-options, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json, --envs-file, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json, D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako)
+2026.12.09 06:03:58 ERROR Running process 'C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE bsp --json-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-options-v2.json --json-launcher-options D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-launcher-options.json --envs-file D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako\.scala-build\ide-envs.json D:\4 Tugas Kuliah\Kodingan\Semester 3\PFF\Our Bako' failed
+java.io.IOException: Cannot run program "C:\Program Files\scala-cli-x86_64-pc-win32\scala-cli.EXE" (in directory "D:\2 Kodingan\Our-Bako"): CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1143)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+Caused by: java.io.IOException: CreateProcess error=2, The system cannot find the file specified
+	at java.lang.ProcessImpl.create(Native Method)
+	at java.lang.ProcessImpl.<init>(ProcessImpl.java:505)
+	at java.lang.ProcessImpl.start(ProcessImpl.java:158)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1110)
+	at java.lang.ProcessBuilder.start(ProcessBuilder.java:1073)
+	at scala.meta.internal.process.SystemProcess$.run(SystemProcess.scala:48)
+	at scala.meta.internal.bsp.BspServers.newConnection$1(BspServers.scala:129)
+	at scala.meta.internal.bsp.BspServers.$anonfun$newServer$8(BspServers.scala:172)
+	at scala.meta.internal.metals.BuildServerConnection$.setupServer$1(BuildServerConnection.scala:631)
+	at scala.meta.internal.metals.BuildServerConnection$.fromSockets(BuildServerConnection.scala:700)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:717)
+	at scala.meta.internal.metals.BuildServerConnection$$anonfun$fromSockets$17.applyOrElse(BuildServerConnection.scala:714)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:523)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 06:03:58 INFO  Tracing is disabled for protocol BSP. To enable tracing of incoming and outgoing JSON messages, create an empty file at D:\2 Kodingan\Our-Bako\.metals\bsp.trace.json or C:\Users\Ushanka\AppData\Local\scalameta\metals\cache\bsp.trace.json
+2026.12.09 06:04:58 ERROR Timeout waiting for 'build/initialize' response
+2026.12.09 06:04:58 ERROR Failed to connect with build server, no functionality will work.
+java.util.concurrent.TimeoutException
+	at java.util.concurrent.CompletableFuture.timedGet(CompletableFuture.java:1960)
+	at java.util.concurrent.CompletableFuture.get(CompletableFuture.java:2095)
+	at scala.meta.internal.metals.BuildServerConnection$.initialize(BuildServerConnection.scala:806)
+	at scala.meta.internal.metals.BuildServerConnection$.$anonfun$fromSockets$1(BuildServerConnection.scala:658)
+	at scala.concurrent.impl.Promise$Transformation.run(Promise.scala:500)
+	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1136)
+	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:635)
+	at java.lang.Thread.run(Thread.java:840)
+
+2026.12.09 06:04:58 WARN  no build target for: D:\2 Kodingan\Our-Bako\main.scala
+2026.12.09 06:04:58 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:05:06 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:05:55 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:07 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:11 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:12 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:29 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:29 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:06:35 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:07:08 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:07:18 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:07:33 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:07:33 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:08:15 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:09:33 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:10:03 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:10:16 INFO  no build target found for D:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:16:08 INFO  no build target found for d:\2 Kodingan\Our-Bako\main.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:16:52 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:16:52 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:16:52 WARN  no build target for: D:\2 Kodingan\Our-Bako\SistemBalBako.scala
+2026.12.09 06:16:52 WARN  no build target for: D:\2 Kodingan\Our-Bako\project.scala
+2026.12.09 06:16:52 INFO  no build target found for D:\2 Kodingan\Our-Bako\project.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:16:52 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:00 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:00 WARN  no build target for: D:\2 Kodingan\Our-Bako\SistemBalBako.scala
+2026.12.09 06:17:00 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+Dec 09, 2026 6:17:00 AM org.eclipse.lsp4j.jsonrpc.RemoteEndpoint handleCancellation
+WARNING: Unmatched cancel notification for request id 156
+2026.12.09 06:17:07 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:07 WARN  no build target for: D:\2 Kodingan\Our-Bako\SistemBalBako.scala
+2026.12.09 06:17:07 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:07 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:11 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:11 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:17:11 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:11 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:16 INFO  no build target found for D:\2 Kodingan\Our-Bako\project.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:17:16 WARN  no build target for: D:\2 Kodingan\Our-Bako\project.scala
+2026.12.09 06:17:16 INFO  no build target found for D:\2 Kodingan\Our-Bako\project.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:18:56 INFO  no build target found for D:\2 Kodingan\Our-Bako\project.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:18:56 WARN  no build target for: D:\2 Kodingan\Our-Bako\project.scala
+2026.12.09 06:18:59 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:18:59 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:18:59 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:03 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:03 WARN  no build target for: D:\2 Kodingan\Our-Bako\SistemBalBako.scala
+2026.12.09 06:19:03 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:03 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:09 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:09 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:19:09 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:10 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:38 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:38 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:19:38 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:39 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:39 WARN  no build target for: D:\2 Kodingan\Our-Bako\SistemBalBako.scala
+2026.12.09 06:19:39 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:47 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:47 WARN  no build target for: D:\2 Kodingan\Our-Bako\Server.scala
+2026.12.09 06:19:47 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:50 INFO  no build target found for D:\2 Kodingan\Our-Bako\project.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:50 WARN  no build target for: D:\2 Kodingan\Our-Bako\project.scala
+2026.12.09 06:19:52 INFO  no build target found for D:\2 Kodingan\Our-Bako\Server.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:19:52 INFO  no build target found for D:\2 Kodingan\Our-Bako\SistemBalBako.scala. Using presentation compiler with project's scala-library version: 3.3.8
+2026.12.09 06:24:36 INFO  Shutting down server
+2026.12.09 06:24:36 INFO  Memory monitor stopped
+2026.12.09 06:24:36 INFO  shutting down Metals
+2026.12.09 06:24:36 INFO  Exiting server

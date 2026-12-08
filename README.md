@@ -1,42 +1,71 @@
-# Sistem Manajemen Gudang Tembakau (Bal Bako)
+# Sistem Manajemen Gudang Tembakau (Our-Bako)
+
+Aplikasi web **Sistem Manajemen Gudang Tembakau (Bal Bako)** menggunakan **Scala 3 + Cask** sebagai backend REST API dan **HTML/CSS/JS** sebagai frontend.
+
+## Arsitektur & Struktur Proyek
+
+```text
+Our-Bako/
+├── main.scala            # Konfigurasi Scala CLI (Cask + uPickle), model & logika SistemBalBako
+├── Server.scala          # Backend HTTP server & REST API (Cask)
+└── public/               # Frontend web (dilayani otomatis oleh Cask di /static)
+    ├── index.html
+    ├── style.css
+    └── app.js
+```
 
 ## Prasyarat Sistem
+
 Pastikan perangkat Anda telah terinstal:
-- **Java Development Kit (JDK)** versi 11 atau lebih baru.
-- **Scala 3.**
+- **JDK 17** atau lebih baru (Scala CLI juga dapat mengunduh JVM secara otomatis).
+- **Scala CLI** (`scala-cli`). Jika belum terinstal di Windows:
+  ```powershell
+  winget install VirtusLab.ScalaCLI
+  ```
 
-## Persiapan File
-1. Buat folder baru di komputer Anda (misalnya di VSCode).
-2. Download atau clone repository ini ke dalam folder tersebut.
-3. Pastikan file utama program bernama `main.scala` (atau sesuaikan nama file jika Anda mengubahnya).
+## Cara Menjalankan Aplikasi Web
 
-## Cara Menjalankan Program
+1. Masuk ke folder proyek di terminal:
+   ```powershell
+   cd "d:\2 Kodingan\Our-Bako"
+   ```
 
-Ikuti langkah-langkah berikut melalui Terminal VSCode:
+2. Jalankan server dengan Scala CLI:
+   ```powershell
+   scala-cli run .
+   ```
+   *(Opsional: ganti port dengan environment variable `PORT`, default `8080`.)*
 
-**1. Ubah directory terminal:**
-```bash
-cd path/ke/folder/proyek-anda
+3. Buka browser dan akses:
+   ```text
+   http://localhost:8080
+   ```
+
+## Daftar Endpoint API
+
+| Method | Endpoint | Deskripsi |
+| --- | --- | --- |
+| `GET` | `/` | Redirect ke halaman utama (`/static/index.html`) |
+| `GET` | `/static/*` | Menyajikan file statis HTML, CSS, dan JS dari folder `public/` |
+| `GET` | `/api/health` | Mengecek status kesehatan backend |
+| `POST` | `/api/proses` | Menerima JSON array `BalBako` dan mengembalikan hasil analisis gudang |
+
+### Contoh Request `POST /api/proses`
+
+```json
+[
+  { "id": "TB-01", "berat": 100.5, "kadarair": 15.0, "posisidaun": "atas" },
+  { "id": "TB-02", "berat": 95.0, "kadarair": 19.5, "posisidaun": "bawah" }
+]
 ```
-**2. Jalankan kode**
-```bash
-scala-cli run tspff.scala
-```
 
-## Panduan Pengisian
-```text
-=== SISTEM BALBAKO ===
-Masukkan jumlah Bal yang akan diinput: 2
+## Aturan Bisnis
 
---- Masukkan Data Bal ke-1 ---
-ID Bal (misal: TB-01): TB-01
-Berat awal (Kg): 100.5
-Kadar Air (%): 15.0
-Posisi Daun (bawah/tengah/atas): atas
-
---- Masukkan Data Bal ke-2 ---
-ID Bal (misal: TB-01): TB-02
-Berat awal (Kg): 95.0
-Kadar Air (%): 19.5
-Posisi Daun (bawah/tengah/atas): bawah
-```
+- **Penentuan Grade & Susut Fermentasi**:
+  - `atas` → **Grade A** (loss rate 15%)
+  - `tengah` → **Grade B** (loss rate 12%)
+  - `bawah` → **Grade C** (loss rate 10%)
+- **Tindakan Gudang (Kadar Air)**:
+  - `> 18%` → **Diperlukan Penjemuran**
+  - `< 12%` → **Diperlukan proses oven**
+  - `12% – 18%` → **Siap digiling** (kadar air ideal)

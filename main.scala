@@ -1,15 +1,47 @@
-import scala.annotation.tailrec
-import scala.io.StdIn
+//> using scala 3.3.4
+//> using dep com.lihaoyi::cask:0.11.3
+//> using dep com.lihaoyi::upickle:4.4.3
 
-case class BalBako(id: String, berat: Double, kadarair: Double, posisidaun: String)
-case class BalGiling(id: String, beratawal: Double, grade: String, estimasiberatakhir: Double, tindakan: String)
+import scala.annotation.tailrec
+import upickle.default.*
+
+case class BalBako(
+  id: String,
+  berat: Double,
+  kadarair: Double,
+  posisidaun: String
+) derives ReadWriter
+
+case class BalGiling(
+  id: String,
+  beratawal: Double,
+  kadarair: Double,
+  posisidaun: String,
+  grade: String,
+  lossrate: Double,
+  estimasiberatakhir: Double,
+  tindakan: String
+) derives ReadWriter
+
+case class HasilProses(
+  daftarBalGiling: List[BalGiling],
+  infoLengkap: List[String],
+  balIdeal: List[String],
+  jumlahBal: Int,
+  totalBeratAwal: Double,
+  totalBeratAkhir: Double,
+  totalSusut: Double,
+  jumlahSiapDigiling: Int,
+  jumlahPerluPenjemuran: Int,
+  jumlahPerluOven: Int
+) derives ReadWriter
 
 object SistemBalBako {
-  def tentukanGrade(posisiDaun: String): String = posisiDaun match
-    case "bawah" => "Grade C"
+  def tentukanGrade(posisiDaun: String): String = posisiDaun.trim.toLowerCase match
+    case "bawah"  => "Grade C"
     case "tengah" => "Grade B"
-    case "atas"  => "Grade A"
-    case _       => "Tidak Ada Grade"
+    case "atas"   => "Grade A"
+    case _        => "Tidak Ada Grade"
 
   def lossRateFermentasi(grade: String): Double = grade match
     case "Grade A" => 0.15
@@ -18,7 +50,7 @@ object SistemBalBako {
     case _         => 0.20
 
   val ambilKadarAir: BalBako => Double = _.kadarair
-  
+
   val tentukanTindakan: Double => String = kadar =>
     if kadar > 18.0 then "Diperlukan Penjemuran"
     else if kadar < 12.0 then "Diperlukan proses oven"
@@ -26,84 +58,82 @@ object SistemBalBako {
 
   val tindakanGudang: BalBako => String = ambilKadarAir andThen tentukanTindakan
 
-  def ambilInfoBal(bal: BalBako, formatter: BalBako => String): String = 
+  def ambilInfoBal(bal: BalBako, formatter: BalBako => String): String =
     formatter(bal)
 
-  def ambilBalIdeal(balList: List[BalBako]): List[String] = 
+  def ambilBalIdeal(balList: List[BalBako]): List[String] =
     balList
       .filter(b => b.kadarair >= 12.0 && b.kadarair <= 18.0)
       .map(b => s"Bal ${b.id} (${b.berat} kg) siap digiling")
 
   @tailrec
-  def hitungTotalEstimasiBerat(balList: List[BalGiling], accumulator: Double): Double = {
-    if (balList.isEmpty) {
-        accumulator
-    } else {
-        hitungTotalEstimasiBerat(balList.tail, accumulator + balList.head.estimasiberatakhir) 
-    }
-  }
+  def hitungTotalEstimasiBerat(balList: List[BalGiling], accumulator: Double): Double =
+    if balList.isEmpty then accumulator
+    else hitungTotalEstimasiBerat(balList.tail, accumulator + balList.head.estimasiberatakhir)
 
+  @tailrec
+  def hitungTotalBeratAwal(balList: List[BalBako], accumulator: Double): Double =
+    if balList.isEmpty then accumulator
+    else hitungTotalBeratAwal(balList.tail, accumulator + balList.head.berat)
 
-    def inputUser(sisaInput: Int): List[BalBako] =
-    if sisaInput <= 0 then
-      List.empty
+  def validasiBal(bal: BalBako): Either[String, BalBako] =
+    val idBersih = bal.id.trim
+    val posisiBersih = bal.posisidaun.trim.toLowerCase
+    if idBersih.isEmpty then Left("ID Bal tidak boleh kosong.")
+    else if bal.berat <= 0 then Left(s"Berat awal untuk bal '$idBersih' harus lebih dari 0 kg.")
+    else if bal.kadarair < 0 || bal.kadarair > 100 then Left(s"Kadar air untuk bal '$idBersih' harus antara 0% sampai 100%.")
+    else Right(bal.copy(id = idBersih, posisidaun = posisiBersih))
+
+  def validasiSemua(balList: List[BalBako]): Either[String, List[BalBako]] =
+    if balList.isEmpty then Left("Daftar bal masih kosong. Tambahkan minimal 1 bal terlebih dahulu.")
     else
-      println(s"\n--- Masukkan Data Bal (sisa input: $sisaInput) ---")
+      balList.foldRight[Either[String, List[BalBako]]](Right(Nil)) { (bal, acc) =>
+        for
+          b <- validasiBal(bal)
+          rest <- acc
+        yield b :: rest
+      }
 
-      print("ID Bal (misal: TB-01): ")
-      val id = StdIn.readLine()
-
-      print("Berat awal (Kg): ")
-      val berat = StdIn.readDouble()
-
-      print("Kadar Air (%): ")
-      val kadar = StdIn.readDouble()
-
-      print("Posisi Daun (bawah/tengah/atas): ")
-      val posisi = StdIn.readLine()
-
-      val balBaru = BalBako(id, berat, kadar, posisi)
-
-      balBaru :: inputUser(sisaInput - 1)
-
-  @main def main(): Unit =
-    println("=== SISTEM BALBAKO ===")
-    print("Masukkan jumlah Bal yang akan diinput: ")
-    val totalBal = StdIn.readInt()
-
-    val daftarBalMasuk = inputUser(totalBal)
-    
-    println("\n=== HASIL ===")
-
-    println("\nTindakan Gudang:")
-    daftarBalMasuk.foreach(b => println(s" - Bal ${b.id}: ${tindakanGudang(b)}"))
-
-    println("\nInfo Lengkap Semua Bal:")
-    val semuaInfoBal = daftarBalMasuk.map(bal => 
-      ambilInfoBal(bal, b => s"ID: ${b.id} / Posisi: ${b.posisidaun} / Grade: ${tentukanGrade(b.posisidaun)}")
+  def prosesSemua(daftarBalMasuk: List[BalBako]): HasilProses =
+    val infoLengkap = daftarBalMasuk.map(bal =>
+      ambilInfoBal(
+        bal,
+        b => s"ID: ${b.id} / Posisi: ${b.posisidaun} / Grade: ${tentukanGrade(b.posisidaun)}"
+      )
     )
-    semuaInfoBal.foreach(println)
 
-    println("\nBal dengan Kadar Air Ideal:")
     val balIdeal = ambilBalIdeal(daftarBalMasuk)
-    if (balIdeal.isEmpty) println("[!] Tidak ada bal dengan kadar air ideal.")
-    else balIdeal.foreach(b => println(s" - $b"))
 
-    println("\nEstimasi Berat Akhir:")
-
-    val daftarBalGiling: List[BalGiling] = daftarBalMasuk.map(b => {
+    val daftarBalGiling: List[BalGiling] = daftarBalMasuk.map { b =>
       val grade = tentukanGrade(b.posisidaun)
-      val estimasi = b.berat * (1.0 - lossRateFermentasi(grade))
-      BalGiling(b.id, b.berat, grade, estimasi, tindakanGudang(b))
-    })
+      val loss = lossRateFermentasi(grade)
+      val estimasi = b.berat * (1.0 - loss)
+      BalGiling(
+        id = b.id,
+        beratawal = b.berat,
+        kadarair = b.kadarair,
+        posisidaun = b.posisidaun,
+        grade = grade,
+        lossrate = loss,
+        estimasiberatakhir = estimasi,
+        tindakan = tindakanGudang(b)
+      )
+    }
 
-    println("Detail Estimasi per Bal:")
-    daftarBalGiling.foreach(bg => 
-      println(f" - ${bg.id} | Awal: ${bg.beratawal}%.2f kg | Grade: ${bg.grade} | Estimasi Akhir: ${bg.estimasiberatakhir}%.2f kg")
-    )
-
+    val totalBeratAwal = hitungTotalBeratAwal(daftarBalMasuk, 0.0)
     val totalBeratAkhir = hitungTotalEstimasiBerat(daftarBalGiling, 0.0)
-    println(f"TOTAL estimasi berat akhir semua bal: $totalBeratAkhir%.2f kg")
-    
-    println("\n=== END ===")
+    val totalSusut = totalBeratAwal - totalBeratAkhir
+
+    HasilProses(
+      daftarBalGiling = daftarBalGiling,
+      infoLengkap = infoLengkap,
+      balIdeal = balIdeal,
+      jumlahBal = daftarBalMasuk.size,
+      totalBeratAwal = totalBeratAwal,
+      totalBeratAkhir = totalBeratAkhir,
+      totalSusut = totalSusut,
+      jumlahSiapDigiling = daftarBalGiling.count(_.tindakan == "Siap digiling"),
+      jumlahPerluPenjemuran = daftarBalGiling.count(_.tindakan == "Diperlukan Penjemuran"),
+      jumlahPerluOven = daftarBalGiling.count(_.tindakan == "Diperlukan proses oven")
+    )
 }
