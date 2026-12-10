@@ -67,5 +67,5 @@ Pastikan perangkat Anda telah terinstal:
   - `bawah` → **Grade C** (loss rate 10%)
 - **Tindakan Gudang (Kadar Air)**:
   - `> 18%` → **Diperlukan Penjemuran**
-  - `< 12%` → **Diperlukan proses oven**
-  - `12% – 18%` → **Siap digiling** (kadar air ideal)
+  - `< 12%` → **Diperlukan Proses Oven**
+  - `12% – 18%` → **Siap Digiling** (kadar air ideal)
