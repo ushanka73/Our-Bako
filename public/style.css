@@ -222,20 +222,22 @@ body {
   width: 100%;
   padding: 8px 12px;
   border-radius: 7px;
-  border: 1px solid var(--sidebar-border);
-  background: transparent;
-  color: var(--sidebar-text);
+  border: 1px solid rgba(242, 140, 140, 0.45);
+  background: rgba(185, 45, 45, 0.18);
+  color: #ffd6d6;
   font-size: 0.86rem;
-  font-weight: 500;
+  font-weight: 600;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 
 .btn-sidebar-logout:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: #b92d2d;
+  border-color: #b92d2d;
   color: #ffffff;
 }
 
@@ -1173,6 +1175,27 @@ body {
   }
 }
 
+.btn-topbar-logout {
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--danger-bg);
+  color: var(--danger-text);
+  border: 1px solid var(--danger-border);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.btn-topbar-logout:hover {
+  background: var(--danger-text);
+  border-color: var(--danger-text);
+  color: #ffffff;
+}
+
+.btn-topbar-logout .nav-icon {
+  width: 15px;
+  height: 15px;
+}
+
 @media (max-width: 600px) {
   .topbar {
     padding: 0 14px;
@@ -1182,7 +1205,8 @@ body {
     padding: 16px 14px 28px;
   }
 
-  .status-pill .status-text-long {
+  .status-pill .status-text-long,
+  .btn-topbar-logout .logout-text-long {
     display: none;
   }
 }

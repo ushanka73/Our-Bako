@@ -126,7 +126,7 @@
         <div class="sidebar-footer">
           <button type="button" id="btn-logout" class="btn-sidebar-logout">
             ${ICONS.logout}
-            <span>${perms.isGuest ? "Ganti Akun / Login" : "Keluar"}</span>
+            <span>${perms.isGuest ? "Ganti Akun / Login" : "Logout"}</span>
           </button>
         </div>
       </aside>
@@ -152,6 +152,10 @@
               <span>${OurBakoAPI.escapeHtml(user.namaLengkap)}</span>
               <span class="role-pill role-${OurBakoAPI.escapeHtml(user.role)}">${OurBakoAPI.roleLabel(user.role)}</span>
             </a>
+            <button type="button" id="btn-topbar-logout" class="btn btn-sm btn-topbar-logout" title="${perms.isGuest ? "Ganti akun / Login" : "Keluar dari akun"}">
+              ${ICONS.logout}
+              <span class="logout-text-long">${perms.isGuest ? "Login" : "Logout"}</span>
+            </button>
           </div>
         </header>
         ${
@@ -186,10 +190,13 @@
       document.body.classList.remove("sidebar-open");
     });
 
-    document.getElementById("btn-logout")?.addEventListener("click", async () => {
+    const handleLogout = async () => {
       await OurBakoAPI.logout();
       window.location.href = "/static/login.html";
-    });
+    };
+
+    document.getElementById("btn-logout")?.addEventListener("click", handleLogout);
+    document.getElementById("btn-topbar-logout")?.addEventListener("click", handleLogout);
 
     const statusEl = document.getElementById("server-status");
     OurBakoAPI.checkHealth().then((health) => {
