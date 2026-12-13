@@ -5,13 +5,23 @@ Aplikasi web **Sistem Manajemen Gudang Tembakau (Bal Bako)** menggunakan **Scala
 ## Arsitektur & Struktur Proyek
 
 ```text
-Our-Bako/
+ourbako/
 ├── main.scala            # Konfigurasi Scala CLI (Cask + uPickle), model & logika SistemBalBako
 ├── Server.scala          # Backend HTTP server & REST API (Cask)
+├── Database.scala        # Model data & inisialisasi modul database SQLite
+├── schema.sql            # Skema tabel SQLite (users, sessions, batch_proses, bal_giling)
 └── public/               # Frontend web (dilayani otomatis oleh Cask di /static)
-    ├── index.html
-    ├── style.css
-    └── app.js
+    ├── index.html        # Dashboard operasional
+    ├── login.html        # Halaman masuk (Admin, Operator, Guest)
+    ├── grading.html      # Input & olah grading bal tembakau
+    ├── gudang.html       # Riwayat batch & filter data gudang
+    ├── users.html        # Kelola akun & role (khusus Admin)
+    ├── profil.html       # Informasi akun & ubah profil
+    ├── help.html         # Pusat bantuan & matriks hak akses
+    ├── style.css         # Stylesheet utama
+    ├── api.js            # Layer API & fallback penyimpanan lokal
+    ├── shell.js          # Layout sidebar, topbar, status server, & guard sesi
+    └── *.js              # Script halaman (login, dashboard, app, gudang, users, profil)
 ```
 
 ## Prasyarat Sistem
@@ -25,18 +35,13 @@ Pastikan perangkat Anda telah terinstal:
 
 ## Cara Menjalankan Aplikasi Web
 
-1. Masuk ke folder proyek di terminal:
-   ```powershell
-   cd "d:\2 Kodingan\Our-Bako"
-   ```
-
-2. Jalankan server dengan Scala CLI:
-   ```powershell
+1. Masuk ke folder proyek di terminal, lalu jalankan server dengan Scala CLI:
+   ```bash
    scala-cli run .
    ```
    *(Opsional: ganti port dengan environment variable `PORT`, default `8080`.)*
 
-3. Buka browser dan akses:
+2. Buka browser dan akses:
    ```text
    http://localhost:8080
    ```
@@ -49,6 +54,16 @@ Pastikan perangkat Anda telah terinstal:
 | `GET` | `/static/*` | Menyajikan file statis HTML, CSS, dan JS dari folder `public/` |
 | `GET` | `/api/health` | Mengecek status kesehatan backend |
 | `POST` | `/api/proses` | Menerima JSON array `BalBako` dan mengembalikan hasil analisis gudang |
+| `POST` | `/api/auth/login` | Autentikasi pengguna (`LoginRequest`) |
+| `POST` | `/api/auth/logout` | Mengakhiri sesi pengguna |
+| `GET` | `/api/auth/me` | Mengambil data pengguna dari sesi aktif |
+| `PUT` | `/api/profile` | Memperbarui nama & kata sandi profil (`ProfileUpdateRequest`) |
+| `GET` | `/api/batches` | Mengambil daftar riwayat batch gudang (`List[BatchRecord]`) |
+| `POST` | `/api/batches` | Menyimpan batch hasil olahan (`BatchSimpanRequest`) |
+| `DELETE` | `/api/batches/:id` | Menghapus batch berdasarkan ID (khusus Admin) |
+| `GET` | `/api/users` | Mengambil daftar akun pengguna (khusus Admin) |
+| `POST` | `/api/users` | Menambahkan akun pengguna baru (`CreateUserRequest`, khusus Admin) |
+| `PUT` | `/api/users/:id/role` | Mengubah role akun pengguna (khusus Admin) |
 
 ### Contoh Request `POST /api/proses`
 
@@ -58,6 +73,12 @@ Pastikan perangkat Anda telah terinstal:
   { "id": "TB-02", "berat": 95.0, "kadarair": 19.5, "posisidaun": "bawah" }
 ]
 ```
+
+## Role & Hak Akses
+
+- **Admin:** Akses penuh (Dashboard, Olah & Grading, Data Gudang + Hapus Batch, Kelola Pengguna & Role, Profil, Bantuan).
+- **Operator:** Operasional harian (Dashboard, Olah & Grading, Data Gudang, Profil, Bantuan).
+- **Guest:** Hanya lihat (Dashboard, Data Gudang, Profil info akses, Bantuan).
 
 ## Aturan Bisnis
 

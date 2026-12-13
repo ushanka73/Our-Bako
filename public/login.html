@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Masuk - Our-Bako</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body class="login-page">
+  <div class="login-shell">
+    <section class="login-aside">
+      <div>
+        <div class="brand-mark">OB</div>
+        <h1>Our-Bako</h1>
+        <p>Sistem Manajemen &amp; Grading Gudang Tembakau. Atur penerimaan bal, estimasi susut fermentasi, dan pemantauan kadar air secara terstruktur.</p>
+      </div>
+
+      <div class="demo-accounts">
+        <h2>Fitur Utama Sistem</h2>
+        <ul class="clean-list" style="gap: 8px;">
+          <li style="background: var(--sidebar-hover); border-color: var(--sidebar-border); color: var(--sidebar-text);">
+            Grading otomatis posisi daun (Grade A, B, C) &amp; susut fermentasi
+          </li>
+          <li style="background: var(--sidebar-hover); border-color: var(--sidebar-border); color: var(--sidebar-text);">
+            Penentuan tindakan kadar air: siap giling, jemur, atau oven
+          </li>
+          <li style="background: var(--sidebar-hover); border-color: var(--sidebar-border); color: var(--sidebar-text);">
+            Akses terpisah untuk Admin, Operator, dan Guest
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="login-form-pane">
+      <div>
+        <h2>Masuk ke Sistem</h2>
+        <p class="panel-sub">Gunakan akun petugas gudang atau masuk sebagai Guest untuk melihat data.</p>
+      </div>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert"></div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="field">
+          <label for="login-username">Username</label>
+          <input type="text" id="login-username" placeholder="Masukkan username" autocomplete="username" required />
+        </div>
+
+        <div class="field">
+          <label for="login-password">Kata Sandi</label>
+          <input type="password" id="login-password" placeholder="Masukkan kata sandi" autocomplete="current-password" required />
+        </div>
+
+        <button type="submit" id="btn-login" class="btn btn-primary btn-full">Masuk</button>
+      </form>
+
+      <div class="divider-text">atau</div>
+
+      <button type="button" id="btn-guest" class="btn btn-ghost btn-full">
+        Masuk sebagai Guest (Hanya Lihat)
+      </button>
+    </section>
+  </div>
+
+  <script src="/static/api.js"></script>
+  <script src="/static/login.js"></script>
+</body>
+</html>

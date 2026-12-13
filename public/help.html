@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bantuan (Help) - Our-Bako</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div id="app-page-content">
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Pusat Bantuan &amp; Panduan Sistem</h2>
+          <p class="panel-sub">Ringkasan cara penggunaan aplikasi, pembagian hak akses role, dan aturan grading gudang tembakau.</p>
+        </div>
+      </div>
+
+      <ol class="step-list">
+        <li class="step-item">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Masuk Sesuai Role</strong>
+            <p class="panel-sub">Gunakan akun <strong>Admin</strong> atau <strong>Operator</strong> untuk mengolah bal tembakau, atau pilih <strong>Guest</strong> jika hanya perlu memantau ringkasan dan riwayat gudang.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Input &amp; Olah Bal (Menu Olah &amp; Grading)</strong>
+            <p class="panel-sub">Isi ID Bal, Berat Awal (kg), Kadar Air (%), dan Posisi Daun. Klik <em>Olah Data</em> untuk menghitung grade, susut fermentasi, dan tindakan gudang.</p>
+          </div>
+        </li>
+        <li class="step-item">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Simpan &amp; Pantau di Data Gudang</strong>
+            <p class="panel-sub">Setelah hasil analisis tampil, simpan batch ke penyimpanan agar datanya muncul di <em>Dashboard</em> dan dapat dicari/difilter di menu <em>Data Gudang</em>.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Aturan Grade &amp; Susut Fermentasi</h2>
+            <p class="panel-sub">Ditentukan otomatis dari posisi daun tembakau</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Posisi Daun</th>
+                <th>Grade</th>
+                <th>Susut (Loss Rate)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Atas</td>
+                <td><span class="badge badge-grade">Grade A</span></td>
+                <td class="num-col">15%</td>
+              </tr>
+              <tr>
+                <td>Tengah</td>
+                <td><span class="badge badge-grade">Grade B</span></td>
+                <td class="num-col">12%</td>
+              </tr>
+              <tr>
+                <td>Bawah</td>
+                <td><span class="badge badge-grade">Grade C</span></td>
+                <td class="num-col">10%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Aturan Tindakan Kadar Air</h2>
+            <p class="panel-sub">Menentukan perlakuan bal sebelum penggilingan</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Kadar Air</th>
+                <th>Tindakan Gudang</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="num-col">12% &ndash; 18%</td>
+                <td><span class="badge badge-success">Siap digiling</span></td>
+              </tr>
+              <tr>
+                <td class="num-col">&gt; 18%</td>
+                <td><span class="badge badge-warn">Diperlukan Penjemuran</span></td>
+              </tr>
+              <tr>
+                <td class="num-col">&lt; 12%</td>
+                <td><span class="badge badge-danger">Diperlukan proses oven</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <h2>Matriks Hak Akses Role</h2>
+          <p class="panel-sub">Pembatasan fitur sesuai peran masing-masing pengguna</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Fitur / Halaman</th>
+              <th>Admin</th>
+              <th>Operator</th>
+              <th>Guest</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Dashboard &amp; Ringkasan KPI</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Lihat Saja</span></td>
+            </tr>
+            <tr>
+              <td>Olah &amp; Grading Bal + Simpan Batch</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+            </tr>
+            <tr>
+              <td>Data &amp; Riwayat Gudang (Filter/Detail)</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Lihat Saja</span></td>
+            </tr>
+            <tr>
+              <td>Hapus Batch Tersimpan</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+            </tr>
+            <tr>
+              <td>Kelola Pengguna &amp; Role</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+            </tr>
+            <tr>
+              <td>Edit Profil &amp; Kata Sandi</td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-success">Boleh</span></td>
+              <td><span class="badge badge-danger">Tidak</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/api.js"></script>
+  <script src="/static/shell.js"></script>
+  <script>
+    OurBakoShell.initShell({
+      pageId: "help",
+      pageTitle: "Pusat Bantuan (Help)",
+      pageCrumb: "Akun & Panduan / Bantuan"
+    });
+  </script>
+</body>
+</html>

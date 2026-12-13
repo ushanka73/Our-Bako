@@ -3,169 +3,102 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OurBako</title>
+  <title>Dashboard - Our-Bako</title>
   <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <header class="topbar">
-    <div class="container topbar-inner">
-      <div class="brand">
+  <div id="app-page-content">
+    <section class="panel">
+      <div class="panel-header">
         <div>
-          <h1>Our-Bako</h1>
-          <p class="subtitle">Sistem Grading Gudang Tembakau</p>
+          <h2 id="dash-greeting">Ringkasan Operasional Gudang</h2>
+          <p class="panel-sub">Pantau total bal tembakau, estimasi susut fermentasi, dan kebutuhan penanganan kadar air.</p>
         </div>
-    </div>
-  </header>
-
-  <main class="container layout">
-    <section class="panel input-panel">
-      <div class="panel-header">
-        <h2>Input Data Bal Tembakau</h2>
-        <button type="button" id="btn-sample" class="btn btn-ghost">Isi Contoh Data</button>
+        <div class="panel-actions" id="dash-actions"></div>
       </div>
 
-      <form id="bal-form" class="form-grid" novalidate>
-        <div class="field">
-          <label for="input-id">ID Bal</label>
-          <input type="text" id="input-id" placeholder="Contoh: TB-01" required />
+      <div class="stats-grid">
+        <div class="stat-card stat-card-soft">
+          <span class="stat-label">Total Batch Tersimpan</span>
+          <strong id="kpi-batch" class="stat-value">0</strong>
+          <span class="stat-note">Riwayat olah tercatat</span>
         </div>
-
-        <div class="field">
-          <label for="input-berat">Berat Awal (kg)</label>
-          <input type="number" id="input-berat" step="0.01" min="0.01" placeholder="100.5" required />
+        <div class="stat-card stat-card-soft">
+          <span class="stat-label">Total Bal Tembakau</span>
+          <strong id="kpi-bal" class="stat-value">0 bal</strong>
+          <span class="stat-note">Akumulasi seluruh batch</span>
         </div>
-
-        <div class="field">
-          <label for="input-kadar">Kadar Air (%)</label>
-          <input type="number" id="input-kadar" step="0.1" min="0" max="100" placeholder="15.0" required />
+        <div class="stat-card stat-highlight">
+          <span class="stat-label">Estimasi Berat Akhir</span>
+          <strong id="kpi-akhir" class="stat-value">0.00 kg</strong>
+          <span id="kpi-awal-note" class="stat-note">Dari 0.00 kg berat awal</span>
         </div>
-
-        <div class="field">
-          <label for="input-posisi">Posisi Daun</label>
-          <select id="input-posisi" required>
-            <option value="atas">Atas</option>
-            <option value="tengah">Tengah</option>
-            <option value="bawah">Bawah</option>
-          </select>
-        </div>
-
-        <div class="form-actions">
-          <button type="submit" class="btn btn-secondary">+ Tambah</button>
-        </div>
-      </form>
-
-      <div id="form-error" class="alert alert-error hidden" role="alert"></div>
-
-      <div class="queue-section">
-        <div class="queue-header">
-          <h3>Daftar Bal Masuk (<span id="queue-count">0</span>)</h3>
-          <button type="button" id="btn-clear" class="btn btn-text" disabled>Kosongkan</button>
-        </div>
-
-        <div class="table-wrap">
-          <table class="data-table">
-            <thead>
-              <tr>
-                <th>ID Bal</th>
-                <th>Berat Awal</th>
-                <th>Kadar Air</th>
-                <th>Posisi Daun</th>
-                <th class="col-action">Menu</th>
-              </tr>
-            </thead>
-            <tbody id="queue-tbody">
-              <tr class="empty-row">
-                <td colspan="5">Belum ada bal ditambahkan.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="process-bar">
-          <button type="button" id="btn-proses" class="btn btn-primary" disabled>
-            Olah Data
-          </button>
+        <div class="stat-card stat-card-soft">
+          <span class="stat-label">Total Susut Fermentasi</span>
+          <strong id="kpi-susut" class="stat-value">0.00 kg</strong>
+          <span id="kpi-susut-pct" class="stat-note">0.0% rata-rata susut</span>
         </div>
       </div>
     </section>
 
-    <section class="panel result-panel">
+    <div class="two-col">
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Status Penanganan Kadar Air</h2>
+            <p class="panel-sub">Proporsi bal berdasarkan tindakan gudang</p>
+          </div>
+        </div>
+        <div class="meter-list" id="tindakan-meters"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Distribusi Grade Daun</h2>
+            <p class="panel-sub">Pengelompokan berdasarkan posisi daun</p>
+          </div>
+        </div>
+        <div class="meter-list" id="grade-meters"></div>
+      </section>
+    </div>
+
+    <section class="panel">
       <div class="panel-header">
-        <h2>Hasil Analisis Gudang</h2>
+        <div>
+          <h2>Batch Olahan Terbaru</h2>
+          <p class="panel-sub">Daftar batch terakhir yang tercatat di penyimpanan gudang</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/static/gudang.html" class="btn btn-ghost btn-sm">Lihat Semua Data Gudang</a>
+        </div>
       </div>
 
-      <div id="result-placeholder" class="empty-state">
-        <p class="empty-title">Belum ada hasil analisis</p>
-      </div>
-
-      <div id="result-content" class="hidden">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <span class="stat-label">Total Bal</span>
-            <strong id="stat-jumlah" class="stat-value">0</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Total Berat Awal</span>
-            <strong id="stat-awal" class="stat-value">0.00 kg</strong>
-          </div>
-          <div class="stat-card stat-highlight">
-            <span class="stat-label">Total Estimasi Akhir</span>
-            <strong id="stat-akhir" class="stat-value">0.00 kg</strong>
-          </div>
-          <div class="stat-card">
-            <span class="stat-label">Total Susut Fermentasi</span>
-            <strong id="stat-susut" class="stat-value">0.00 kg</strong>
-          </div>
-        </div>
-
-        <div class="status-summary">
-          <span class="badge badge-success">Siap digiling: <strong id="count-siap">0</strong></span>
-          <span class="badge badge-warn">Perlu penjemuran: <strong id="count-jemur">0</strong></span>
-          <span class="badge badge-danger">Perlu proses oven: <strong id="count-oven">0</strong></span>
-        </div>
-
-        <div class="sub-block">
-          <h3>Detail Estimasi &amp; Tindakan Gudang</h3>
-          <div class="table-wrap">
-            <table class="data-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Posisi</th>
-                  <th>Grade</th>
-                  <th>Kadar Air</th>
-                  <th>Berat Awal</th>
-                  <th>Susut</th>
-                  <th>Estimasi Akhir</th>
-                  <th>Tindakan Gudang</th>
-                </tr>
-              </thead>
-              <tbody id="result-tbody"></tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="two-col">
-          <div class="sub-block card-soft">
-            <h3>Bal Kadar Air Ideal (12% – 18%)</h3>
-            <ul id="ideal-list" class="clean-list"></ul>
-          </div>
-
-          <div class="sub-block card-soft">
-            <h3>Ringkasan Info Lengkap</h3>
-            <ul id="info-list" class="clean-list mono-list"></ul>
-          </div>
-        </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Kode Batch</th>
+              <th>Tanggal</th>
+              <th>Petugas</th>
+              <th>Jumlah Bal</th>
+              <th>Berat Awal</th>
+              <th>Estimasi Akhir</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recent-batches-tbody">
+            <tr class="empty-row">
+              <td colspan="7">Memuat data batch...</td>
+            </tr>
+          </tbody>
+        </table>
       </div>
     </section>
-  </main>
+  </div>
 
-  <footer class="footer">
-    <div class="container">
-      OurBako 2026
-    </div>
-  </footer>
-
-  <script src="/static/app.js"></script>
+  <script src="/static/api.js"></script>
+  <script src="/static/shell.js"></script>
+  <script src="/static/dashboard.js"></script>
 </body>
 </html>
