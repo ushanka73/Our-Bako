@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inventaris - Our-Bako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ROLE_CLASS}}">
+  <a class="skip-link" href="#konten-utama">Lompat ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <p class="brand-name">Our-Bako</p>
+      </div>
+
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li><a class="nav-link" href="/grading">Grading</a></li>
+        <li><a class="nav-link" href="/inventaris" aria-current="page">Inventaris</a></li>
+        <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
+        <li><a class="nav-link" href="/helper">Bantuan</a></li>
+        <li><a class="nav-link" href="/profil">Profil</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        Peran aktif
+        <strong>{{ROLE_LABEL}}</strong>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1>Inventaris &amp; Bin</h1>
+        <div class="topbar-actions">
+          <span class="role-label">{{ROLE_LABEL}}</span>
+          <a class="btn btn-secondary" href="/logout">Keluar</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="content">
+        <div role="status" aria-live="polite">{{NOTIF}}</div>
+
+        <div class="alert info guest-only">
+          Mode Guest aktif. Anda dapat mencari dan menyaring data, namun perubahan status, hapus bal, dan pengaturan bin hanya tersedia untuk Admin.
+        </div>
+
+        <section class="section-block" aria-labelledby="judul-filter">
+          <div class="section-head">
+            <h2 id="judul-filter">Filter Inventaris</h2>
+          </div>
+
+          <form action="/inventaris" method="get" class="filter-bar">
+            <div class="field">
+              <label for="cari-q">ID Bal atau Asal</label>
+              <input id="cari-q" name="q" type="search" value="{{CARI}}" placeholder="BL-001 atau nama petani">
+            </div>
+
+            <div class="field">
+              <label for="filter-grade">Grade</label>
+              <select id="filter-grade" name="grade">
+                <option value="ALL">Semua Grade</option>
+                <option value="Grade A">Grade A</option>
+                <option value="Grade B">Grade B</option>
+                <option value="Grade C">Grade C</option>
+              </select>
+            </div>
+
+            <button type="submit">Cari</button>
+            <a class="btn btn-secondary" href="/inventaris">Reset</a>
+          </form>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-tabel-inv">
+          <div class="section-head">
+            <h2 id="judul-tabel-inv">Daftar Bal di Gudang</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID Bal</th>
+                  <th scope="col">Asal</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Berat Akhir</th>
+                  <th scope="col">Kadar Air</th>
+                  <th scope="col">Bin</th>
+                  <th scope="col">Status</th>
+                  <th scope="col" class="admin-only">Aksi</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{ROWS_INVENTARIS}}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="section-block admin-only" aria-labelledby="judul-atur-bin">
+          <div class="section-head">
+            <h2 id="judul-atur-bin">Atur Kondisi Bin</h2>
+            <span class="field-note">Aman: 25-30°C, 65-75%</span>
+          </div>
+
+          <form action="/inventaris/bin" method="post">
+            <div class="form-grid">
+              <div class="field">
+                <label for="bin-select">Bin</label>
+                <select id="bin-select" name="bin">
+                  {{OPT_BIN}}
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bin-suhu">Suhu (°C)</label>
+                <input id="bin-suhu" name="suhu" type="number" step="0.1" value="28.0" required>
+              </div>
+
+              <div class="field">
+                <label for="bin-lembap">Kelembapan (%)</label>
+                <input id="bin-lembap" name="lembap" type="number" min="0" max="100" value="70" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Simpan Kondisi Bin</button>
+            </div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

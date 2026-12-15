@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk - Our-Bako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ROLE_CLASS}}">
+  <main class="login-page">
+    <section class="login-box" aria-label="Masuk ke Our-Bako">
+      <h1>Our-Bako</h1>
+
+      <div role="status" aria-live="polite">{{NOTIF}}</div>
+
+      <form action="/login" method="post">
+        <div class="field">
+          <label for="user">Nama Pengguna</label>
+          <input id="user" name="user" type="text" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="pass">Kata Sandi</label>
+          <input id="pass" name="pass" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-full">Masuk</button>
+        </div>
+      </form>
+
+      <div class="divider">atau</div>
+
+      <form action="/login" method="post">
+        <input type="hidden" name="mode" value="guest">
+        <button type="submit" class="btn-secondary btn-full">Masuk sebagai Guest</button>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

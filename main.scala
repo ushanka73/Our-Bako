@@ -85,6 +85,8 @@ object OurBakoApp extends cask.MainRoutes:
     private def fmtKg(n: Double): String            = f"$n%.2f kg"
     private def rupiah(n: Double): String           = f"Rp $n%,.0f".replace(",", ".")
     private def enc(s: String): String              = URLEncoder.encode(s, "UTF-8")
+    private def emptyRow(cols: Int, msg: String): String =
+        s"""<tr><td colspan="$cols" class="empty-cell">$msg</td></tr>"""
 
     private def go(url: String, cookies: Seq[cask.Cookie] = Nil) =
         cask.Response("", 303, Seq("Location" -> url), cookies)
@@ -98,13 +100,13 @@ object OurBakoApp extends cask.MainRoutes:
             "ROLE_LABEL" -> (if role == "admin" then "Admin" else "Guest (Hanya Lihat)"),
             "NOTIF"      -> notif
         ) ++ data
-        val tpl  = Using.resource(scala.io.Source.fromFile(s"view/$file", "UTF-8"))(_.mkString)
+        val tpl  = Using.resource(scala.io.Source.fromFile(s"public/$file", "UTF-8"))(_.mkString)
         val html = base.foldLeft(tpl) { case (acc, (k, v)) => acc.replace(s"{{$k}}", v) }
         cask.Response(html, 200, Seq("Content-Type" -> "text/html; charset=utf-8"))
 
     @cask.get("/style.css")
     def css() =
-        val isi = Using.resource(scala.io.Source.fromFile("style.css", "UTF-8"))(_.mkString)
+        val isi = Using.resource(scala.io.Source.fromFile("public/style.css", "UTF-8"))(_.mkString)
         cask.Response(isi, 200, Seq("Content-Type" -> "text/css; charset=utf-8"))
 
     @cask.get("/")
@@ -133,11 +135,13 @@ object OurBakoApp extends cask.MainRoutes:
 
         val listGrade = List("Grade A", "Grade B", "Grade C")
             .map(g => s"<li><strong>$g:</strong> ${perGrd.getOrElse(g, Nil).size} bal</li>").mkString
-        val rowsBin = bins.map { b =>
-            val isi = fmtKg(Sistembalbako.hitungtberat(aktif.filter(_.binId == b.id)))
-            val st  = if Sistembalbako.adalahBinAman(b) then "Aman" else "Pantau"
-            s"<tr><td>${b.id}</td><td>$isi / ${b.kapasitas} kg</td><td>${b.suhu}°C</td><td>${b.kelembapan}%</td><td>$st</td></tr>"
-        }.mkString
+        val rowsBin =
+            if bins.isEmpty then emptyRow(5, "Belum ada data bin.")
+            else bins.map { b =>
+                val isi = fmtKg(Sistembalbako.hitungtberat(aktif.filter(_.binId == b.id)))
+                val st  = if Sistembalbako.adalahBinAman(b) then "Aman" else "Pantau"
+                s"<tr><td>${b.id}</td><td>$isi / ${b.kapasitas} kg</td><td>${b.suhu}°C</td><td>${b.kelembapan}%</td><td>$st</td></tr>"
+            }.mkString
 
         renderHtml("dashboard.html", role, req, Map(
             "TOTAL_BAL"     -> s"${aktif.size} Bal",
@@ -152,9 +156,12 @@ object OurBakoApp extends cask.MainRoutes:
     @cask.get("/grading")
     def grading(req: cask.Request) = roleOf(req).fold(go("/login")) { role =>
         val optBin = Database.semuaBin().map(b => s"""<option value="${b.id}">Bin ${b.id}</option>""").mkString
-        val rows = Database.semuaBal().filter(_.status != "Terkirim").map { b =>
-            s"<tr><td>${b.id}</td><td>${b.asal}</td><td>${b.posisiDaun}</td><td>${b.beratAwal} kg</td><td>${b.kadarAir}%</td><td><strong>${b.grade}</strong></td><td>${b.tindakan}</td><td><strong>${b.beratAkhir} kg</strong></td></tr>"
-        }.mkString
+        val aktifGrading = Database.semuaBal().filter(_.status != "Terkirim")
+        val rows =
+            if aktifGrading.isEmpty then emptyRow(8, "Belum ada bal aktif di gudang.")
+            else aktifGrading.map { b =>
+                s"<tr><td>${b.id}</td><td>${b.asal}</td><td>${b.posisiDaun}</td><td>${b.beratAwal} kg</td><td>${b.kadarAir}%</td><td><strong>${b.grade}</strong></td><td>${b.tindakan}</td><td><strong>${b.beratAkhir} kg</strong></td></tr>"
+            }.mkString
         renderHtml("grading.html", role, req, Map("OPT_BIN" -> optBin, "ROWS_GRADING" -> rows))
     }
 
@@ -191,21 +198,28 @@ object OurBakoApp extends cask.MainRoutes:
                 (grd == "ALL" || b.grade == grd)
         )
         val optBin = Database.semuaBin().map(b => s"""<option value="${b.id}">${b.id} (${b.suhu}°C, ${b.kelembapan}%)</option>""").mkString
-        val rows = hasil.map { b =>
-            s"""<tr>
-               |  <td>${b.id}</td><td>${b.asal}</td><td>${b.grade}</td><td>${b.beratAkhir} kg</td><td>${b.kadarAir}%</td><td>${b.binId}</td><td>${b.status}</td>
-               |  <td class="admin-only">
-               |    <form action="/inventaris/status" method="post" class="inline">
-               |      <input type="hidden" name="id" value="${b.id}">
-               |      <select name="status"><option>Tersimpan</option><option>Siap Giling</option><option>Proses Oven</option><option>Proses Jemur</option></select>
-               |      <button type="submit">Ubah</button>
-               |    </form>
-               |    <form action="/inventaris/hapus" method="post" class="inline">
-               |      <input type="hidden" name="id" value="${b.id}"><button type="submit" class="danger">Hapus</button>
-               |    </form>
-               |  </td>
-               |</tr>""".stripMargin
-        }.mkString
+        val statuses = List("Tersimpan", "Siap Giling", "Proses Oven", "Proses Jemur")
+        val rows =
+            if hasil.isEmpty then emptyRow(8, "Tidak ada bal yang cocok dengan filter.")
+            else hasil.map { b =>
+                val optStatus = statuses.map { st =>
+                    val sel = if st == b.status then " selected" else ""
+                    s"<option$sel>$st</option>"
+                }.mkString
+                s"""<tr>
+                   |  <td>${b.id}</td><td>${b.asal}</td><td>${b.grade}</td><td>${b.beratAkhir} kg</td><td>${b.kadarAir}%</td><td>${b.binId}</td><td>${b.status}</td>
+                   |  <td class="admin-only">
+                   |    <form action="/inventaris/status" method="post" class="inline">
+                   |      <input type="hidden" name="id" value="${b.id}">
+                   |      <select name="status" aria-label="Status bal ${b.id}">$optStatus</select>
+                   |      <button type="submit">Ubah</button>
+                   |    </form>
+                   |    <form action="/inventaris/hapus" method="post" class="inline" onsubmit="return confirm('Hapus bal ${b.id}?')">
+                   |      <input type="hidden" name="id" value="${b.id}"><button type="submit" class="danger">Hapus</button>
+                   |    </form>
+                   |  </td>
+                   |</tr>""".stripMargin
+            }.mkString
 
         renderHtml("inventaris.html", role, req, Map("CARI" -> cari, "OPT_BIN" -> optBin, "ROWS_INVENTARIS" -> rows))
     }
@@ -233,9 +247,12 @@ object OurBakoApp extends cask.MainRoutes:
 
     @cask.get("/pengiriman")
     def pengiriman(req: cask.Request) = roleOf(req).fold(go("/login")) { role =>
-        val rows = Database.semuaPesanan().map { p =>
-            s"<tr><td>${p.kode}</td><td>${p.pemesan}</td><td>${p.grade}</td><td>${p.jumlah} bal (${fmtKg(p.totalBerat)})</td><td><strong>${rupiah(p.totalNilai)}</strong></td><td>${p.asalBal}</td></tr>"
-        }.mkString
+        val pesanan = Database.semuaPesanan()
+        val rows =
+            if pesanan.isEmpty then emptyRow(6, "Belum ada pesanan pengiriman.")
+            else pesanan.map { p =>
+                s"<tr><td>${p.kode}</td><td>${p.pemesan}</td><td>${p.grade}</td><td>${p.jumlah} bal (${fmtKg(p.totalBerat)})</td><td><strong>${rupiah(p.totalNilai)}</strong></td><td>${p.asalBal}</td></tr>"
+            }.mkString
         renderHtml("pengiriman.html", role, req, Map("ROWS_PESANAN" -> rows))
     }
 
@@ -266,5 +283,15 @@ object OurBakoApp extends cask.MainRoutes:
                 )
                 Database.simpanPesanan(p, dipilih.map(_.id))
                 go("/pengiriman?msg=" + enc(s"Pesanan $kode berhasil dikirim!"))
+
+    @cask.get("/helper")
+    def helper(req: cask.Request) = roleOf(req).fold(go("/login")) { role =>
+        renderHtml("helper.html", role, req)
+    }
+
+    @cask.get("/profil")
+    def profil(req: cask.Request) = roleOf(req).fold(go("/login")) { role =>
+        renderHtml("profil.html", role, req)
+    }
 
     initialize()

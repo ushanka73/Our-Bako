@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengiriman - Our-Bako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ROLE_CLASS}}">
+  <a class="skip-link" href="#konten-utama">Lompat ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <p class="brand-name">Our-Bako</p>
+      </div>
+
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li><a class="nav-link" href="/grading">Grading</a></li>
+        <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
+        <li><a class="nav-link" href="/pengiriman" aria-current="page">Pengiriman</a></li>
+        <li><a class="nav-link" href="/helper">Bantuan</a></li>
+        <li><a class="nav-link" href="/profil">Profil</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        Peran aktif
+        <strong>{{ROLE_LABEL}}</strong>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1>Pengiriman</h1>
+        <div class="topbar-actions">
+          <span class="role-label">{{ROLE_LABEL}}</span>
+          <a class="btn btn-secondary" href="/logout">Keluar</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="content">
+        <div role="status" aria-live="polite">{{NOTIF}}</div>
+
+        <div class="alert info guest-only">
+          Mode Guest aktif. Pembuatan pesanan pengiriman hanya tersedia untuk Admin.
+        </div>
+
+        <section class="section-block admin-only" aria-labelledby="judul-buat-pesanan">
+          <div class="section-head">
+            <h2 id="judul-buat-pesanan">Buat Pesanan Pengiriman</h2>
+            <span class="field-note">Mengambil bal berstatus Tersimpan atau Siap Giling</span>
+          </div>
+
+          <form action="/pengiriman/buat" method="post">
+            <div class="form-grid">
+              <div class="field">
+                <label for="psn-kode">Kode Pesanan</label>
+                <input id="psn-kode" name="kode" type="text" placeholder="ORD-001" required>
+              </div>
+
+              <div class="field">
+                <label for="psn-pemesan">Nama Pemesan</label>
+                <input id="psn-pemesan" name="pemesan" type="text" required>
+              </div>
+
+              <div class="field">
+                <label for="psn-grade">Grade</label>
+                <select id="psn-grade" name="grade">
+                  <option value="Grade A">Grade A (Rp 135.000/kg)</option>
+                  <option value="Grade B">Grade B (Rp 105.000/kg)</option>
+                  <option value="Grade C">Grade C (Rp 75.000/kg)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="psn-jumlah">Jumlah Bal</label>
+                <input id="psn-jumlah" name="jumlah" type="number" min="1" value="1" required>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Kirim Pesanan</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-riwayat-pesanan">
+          <div class="section-head">
+            <h2 id="judul-riwayat-pesanan">Riwayat Pesanan</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Kode Pesanan</th>
+                  <th scope="col">Pemesan</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Jumlah &amp; Berat</th>
+                  <th scope="col">Total Nilai</th>
+                  <th scope="col">Asal Bal</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{ROWS_PESANAN}}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

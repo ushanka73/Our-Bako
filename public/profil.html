@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil - Our-Bako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ROLE_CLASS}}">
+  <a class="skip-link" href="#konten-utama">Lompat ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <p class="brand-name">Our-Bako</p>
+      </div>
+
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li><a class="nav-link" href="/grading">Grading</a></li>
+        <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
+        <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
+        <li><a class="nav-link" href="/helper">Bantuan</a></li>
+        <li><a class="nav-link" href="/profil" aria-current="page">Profil</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        Peran aktif
+        <strong>{{ROLE_LABEL}}</strong>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1>Profil</h1>
+        <div class="topbar-actions">
+          <span class="role-label">{{ROLE_LABEL}}</span>
+          <a class="btn btn-secondary" href="/logout">Keluar</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="content">
+        <div role="status" aria-live="polite">{{NOTIF}}</div>
+
+        <section class="section-block" aria-labelledby="judul-sesi">
+          <div class="section-head">
+            <h2 id="judul-sesi">Informasi Akun &amp; Sesi</h2>
+          </div>
+
+          <ul class="plain-list">
+            <li><span>Peran Aktif</span><strong>{{ROLE_LABEL}}</strong></li>
+            <li class="admin-only"><span>Nama Pengguna</span><strong>admin</strong></li>
+            <li class="guest-only"><span>Nama Pengguna</span><strong>Guest</strong></li>
+            <li class="admin-only"><span>Hak Akses</span><strong>Baca dan Ubah Data</strong></li>
+            <li class="guest-only"><span>Hak Akses</span><strong>Hanya Lihat</strong></li>
+          </ul>
+
+          <div class="form-actions">
+            <a class="btn" href="/logout">Keluar / Ganti Akun</a>
+          </div>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-izin">
+          <div class="section-head">
+            <h2 id="judul-izin">Cakupan Izin Sesi Ini</h2>
+          </div>
+
+          <ul class="rule-list admin-only">
+            <li>Melihat ringkasan dashboard dan status bin gudang.</li>
+            <li>Menambahkan dan menghitung grading bal tembakau baru.</li>
+            <li>Mengubah status bal, menghapus bal, serta memperbarui suhu dan kelembapan bin.</li>
+            <li>Membuat pesanan pengiriman baru.</li>
+          </ul>
+
+          <ul class="rule-list guest-only">
+            <li>Melihat dashboard, daftar hasil grading, inventaris, dan riwayat pengiriman.</li>
+            <li>Mencari dan memfilter data inventaris berdasarkan ID, asal, atau grade.</li>
+            <li>Tidak memiliki izin menambah, mengubah, atau menghapus data.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

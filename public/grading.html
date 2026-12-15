@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grading - Our-Bako</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="{{ROLE_CLASS}}">
+  <a class="skip-link" href="#konten-utama">Lompat ke konten utama</a>
+
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Navigasi Utama">
+      <div class="brand">
+        <p class="brand-name">Our-Bako</p>
+      </div>
+
+      <ul class="nav-list">
+        <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+        <li><a class="nav-link" href="/grading" aria-current="page">Grading</a></li>
+        <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
+        <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
+        <li><a class="nav-link" href="/helper">Bantuan</a></li>
+        <li><a class="nav-link" href="/profil">Profil</a></li>
+      </ul>
+
+      <div class="sidebar-meta">
+        Peran aktif
+        <strong>{{ROLE_LABEL}}</strong>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1>Grading Bal</h1>
+        <div class="topbar-actions">
+          <span class="role-label">{{ROLE_LABEL}}</span>
+          <a class="btn btn-secondary" href="/logout">Keluar</a>
+        </div>
+      </header>
+
+      <main id="konten-utama" class="content">
+        <div role="status" aria-live="polite">{{NOTIF}}</div>
+
+        <div class="alert info guest-only">
+          Mode Guest aktif. Penambahan bal baru hanya tersedia untuk Admin.
+        </div>
+
+        <section class="section-block admin-only" aria-labelledby="judul-tambah-bal">
+          <div class="section-head">
+            <h2 id="judul-tambah-bal">Tambah Bal Baru</h2>
+          </div>
+
+          <form action="/grading/tambah" method="post">
+            <div class="form-grid">
+              <div class="field">
+                <label for="bal-id">ID Bal</label>
+                <input id="bal-id" name="id" type="text" placeholder="BL-004" required>
+              </div>
+
+              <div class="field">
+                <label for="bal-asal">Asal / Petani</label>
+                <input id="bal-asal" name="asal" type="text" required>
+              </div>
+
+              <div class="field">
+                <label for="bal-posisi">Posisi Daun</label>
+                <select id="bal-posisi" name="posisi">
+                  <option value="Atas">Atas (Grade A, susut 15%)</option>
+                  <option value="Tengah" selected>Tengah (Grade B, susut 12%)</option>
+                  <option value="Bawah">Bawah (Grade C, susut 10%)</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="bal-berat">Berat Awal (kg)</label>
+                <input id="bal-berat" name="berat" type="number" step="0.01" min="0.01" required>
+              </div>
+
+              <div class="field">
+                <label for="bal-kadar">Kadar Air (%)</label>
+                <input id="bal-kadar" name="kadar" type="number" step="0.1" min="0" max="100" required>
+                <span class="field-note">12-18% Siap Giling, &gt;18% Jemur, &lt;12% Oven</span>
+              </div>
+
+              <div class="field">
+                <label for="bal-bin">Bin Penyimpanan</label>
+                <select id="bal-bin" name="bin">
+                  {{OPT_BIN}}
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit">Simpan Bal</button>
+              <button type="reset" class="btn-secondary">Reset</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="section-block" aria-labelledby="judul-daftar-grading">
+          <div class="section-head">
+            <h2 id="judul-daftar-grading">Daftar Hasil Grading</h2>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">ID Bal</th>
+                  <th scope="col">Asal</th>
+                  <th scope="col">Posisi Daun</th>
+                  <th scope="col">Berat Awal</th>
+                  <th scope="col">Kadar Air</th>
+                  <th scope="col">Grade</th>
+                  <th scope="col">Tindakan</th>
+                  <th scope="col">Berat Akhir</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{ROWS_GRADING}}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
