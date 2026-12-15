@@ -1,0 +1,9 @@
+.metals/
+.bsp/
+.bloop/
+.scala-build/
+target/
+*.class
+*.db
+*.db-journal
+*.db-wal
