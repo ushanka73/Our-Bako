@@ -176,6 +176,13 @@ a {
   display: flex;
   flex-direction: column;
   min-width: 0;
+  background-color: var(--bg-page);
+  background-image:
+    linear-gradient(to right, rgba(185, 174, 156, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(185, 174, 156, 0.16) 1px, transparent 1px),
+    radial-gradient(rgba(154, 134, 108, 0.06) 1px, transparent 0);
+  background-size: 28px 28px, 28px 28px, 14px 14px;
+  background-position: -1px -1px, -1px -1px, 7px 7px;
 }
 
 .topbar {
@@ -534,20 +541,43 @@ form.inline button {
 
 /* Login */
 .login-page {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.25rem;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: -2;
+  background-image: url("/login-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  filter: blur(8px);
+}
+
+.login-page::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(32, 25, 19, 0.35);
 }
 
 .login-box {
   width: 100%;
   max-width: 400px;
-  background-color: var(--bg-surface);
+  background-color: rgba(255, 255, 255, 0.94);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 1.75rem;
+  box-shadow: 0 10px 30px rgba(20, 15, 10, 0.25);
 }
 
 .login-box h1 {

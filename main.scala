@@ -144,6 +144,11 @@ object OurBakoApp extends cask.MainRoutes:
         val isi = Using.resource(scala.io.Source.fromFile("public/style.css", "UTF-8"))(_.mkString)
         cask.Response(isi, 200, Seq("Content-Type" -> "text/css; charset=utf-8"))
 
+    @cask.get("/login-bg.jpg")
+    def loginBg() =
+        val bytes = java.nio.file.Files.readAllBytes(java.nio.file.Paths.get("public/login-bg.jpg"))
+        cask.Response(bytes, 200, Seq("Content-Type" -> "image/jpeg"))
+
     @cask.get("/")
     def home(req: cask.Request) = if roleOf(req).isDefined then go("/dashboard") else go("/login")
 
