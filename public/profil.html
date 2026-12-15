@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading">Grading</a></li>
         <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
-        <li><a class="nav-link" href="/helper">Bantuan</a></li>
         <li><a class="nav-link" href="/profil" aria-current="page">Profil</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/helper">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -49,34 +49,12 @@
 
           <ul class="plain-list">
             <li><span>Peran Aktif</span><strong>{{ROLE_LABEL}}</strong></li>
-            <li class="admin-only"><span>Nama Pengguna</span><strong>admin</strong></li>
-            <li class="guest-only"><span>Nama Pengguna</span><strong>Guest</strong></li>
-            <li class="admin-only"><span>Hak Akses</span><strong>Baca dan Ubah Data</strong></li>
-            <li class="guest-only"><span>Hak Akses</span><strong>Hanya Lihat</strong></li>
+            <li><span>Nama Pengguna</span><strong>{{USERNAME}}</strong></li>
           </ul>
 
           <div class="form-actions">
             <a class="btn" href="/logout">Keluar / Ganti Akun</a>
           </div>
-        </section>
-
-        <section class="section-block" aria-labelledby="judul-izin">
-          <div class="section-head">
-            <h2 id="judul-izin">Cakupan Izin Sesi Ini</h2>
-          </div>
-
-          <ul class="rule-list admin-only">
-            <li>Melihat ringkasan dashboard dan status bin gudang.</li>
-            <li>Menambahkan dan menghitung grading bal tembakau baru.</li>
-            <li>Mengubah status bal, menghapus bal, serta memperbarui suhu dan kelembapan bin.</li>
-            <li>Membuat pesanan pengiriman baru.</li>
-          </ul>
-
-          <ul class="rule-list guest-only">
-            <li>Melihat dashboard, daftar hasil grading, inventaris, dan riwayat pengiriman.</li>
-            <li>Mencari dan memfilter data inventaris berdasarkan ID, asal, atau grade.</li>
-            <li>Tidak memiliki izin menambah, mengubah, atau menghapus data.</li>
-          </ul>
         </section>
       </main>
     </div>

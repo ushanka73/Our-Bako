@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading">Grading</a></li>
         <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman" aria-current="page">Pengiriman</a></li>
-        <li><a class="nav-link" href="/helper">Bantuan</a></li>
         <li><a class="nav-link" href="/profil">Profil</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/helper">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -42,68 +42,43 @@
       <main id="konten-utama" class="content">
         <div role="status" aria-live="polite">{{NOTIF}}</div>
 
-        <div class="alert info guest-only">
-          Mode Guest aktif. Pembuatan pesanan pengiriman hanya tersedia untuk Admin.
-        </div>
-
-        <section class="section-block admin-only" aria-labelledby="judul-buat-pesanan">
-          <div class="section-head">
-            <h2 id="judul-buat-pesanan">Buat Pesanan Pengiriman</h2>
-            <span class="field-note">Mengambil bal berstatus Tersimpan atau Siap Giling</span>
+        <section class="metric-strip" aria-label="Ringkasan Pengiriman">
+          <div class="metric-cell">
+            <p class="metric-label">Total Bal Siap Giling</p>
+            <p class="metric-value">{{TOTAL_SIAP_GILING}}</p>
           </div>
-
-          <form action="/pengiriman/buat" method="post">
-            <div class="form-grid">
-              <div class="field">
-                <label for="psn-kode">Kode Pesanan</label>
-                <input id="psn-kode" name="kode" type="text" placeholder="ORD-001" required>
-              </div>
-
-              <div class="field">
-                <label for="psn-pemesan">Nama Pemesan</label>
-                <input id="psn-pemesan" name="pemesan" type="text" required>
-              </div>
-
-              <div class="field">
-                <label for="psn-grade">Grade</label>
-                <select id="psn-grade" name="grade">
-                  <option value="Grade A">Grade A (Rp 135.000/kg)</option>
-                  <option value="Grade B">Grade B (Rp 105.000/kg)</option>
-                  <option value="Grade C">Grade C (Rp 75.000/kg)</option>
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="psn-jumlah">Jumlah Bal</label>
-                <input id="psn-jumlah" name="jumlah" type="number" min="1" value="1" required>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit">Kirim Pesanan</button>
-            </div>
-          </form>
+          <div class="metric-cell">
+            <p class="metric-label">Belum Dikirim</p>
+            <p class="metric-value">{{JUMLAH_BELUM_DIKIRIM}}</p>
+          </div>
+          <div class="metric-cell">
+            <p class="metric-label">Terkirim</p>
+            <p class="metric-value">{{JUMLAH_TERKIRIM}}</p>
+          </div>
         </section>
 
-        <section class="section-block" aria-labelledby="judul-riwayat-pesanan">
+        <section class="section-block" aria-labelledby="judul-daftar-kirim">
           <div class="section-head">
-            <h2 id="judul-riwayat-pesanan">Riwayat Pesanan</h2>
+            <h2 id="judul-daftar-kirim">Daftar Bal Siap Kirim (Sudah Siap Giling)</h2>
+            <span class="field-note">Status pengiriman: Belum Dikirim &amp; Terkirim</span>
           </div>
 
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th scope="col">Kode Pesanan</th>
-                  <th scope="col">Pemesan</th>
+                  <th scope="col">ID Bal</th>
+                  <th scope="col">Asal</th>
+                  <th scope="col">Posisi Daun</th>
                   <th scope="col">Grade</th>
-                  <th scope="col">Jumlah &amp; Berat</th>
-                  <th scope="col">Total Nilai</th>
-                  <th scope="col">Asal Bal</th>
+                  <th scope="col">Berat Akhir</th>
+                  <th scope="col">Bin</th>
+                  <th scope="col">Estimasi Nilai</th>
+                  <th scope="col">Status</th>
                 </tr>
               </thead>
               <tbody>
-                {{ROWS_PESANAN}}
+                {{ROWS_PENGIRIMAN}}
               </tbody>
             </table>
           </div>

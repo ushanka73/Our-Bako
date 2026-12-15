@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading">Grading</a></li>
         <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
-        <li><a class="nav-link" href="/helper" aria-current="page">Bantuan</a></li>
         <li><a class="nav-link" href="/profil">Profil</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/helper" aria-current="page">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -42,49 +42,55 @@
       <main id="konten-utama" class="content">
         <div role="status" aria-live="polite">{{NOTIF}}</div>
 
-        <section class="section-block" aria-labelledby="judul-alur">
-          <div class="section-head">
-            <h2 id="judul-alur">Alur Operasional Gudang</h2>
-          </div>
-          <ol class="rule-list">
-            <li><strong>Masuk sistem:</strong> pilih peran Admin untuk mengelola data, atau Guest untuk melihat data saja.</li>
-            <li><strong>Input <a href="/grading">Grading</a>:</strong> catat bal masuk (ID, asal, posisi daun, berat awal, kadar air, dan bin). Grade, susut fermentasi, tindakan, dan berat akhir dihitung otomatis.</li>
-            <li><strong>Kelola <a href="/inventaris">Inventaris</a>:</strong> cari bal, ubah status menjadi <em>Tersimpan</em> atau <em>Siap Giling</em> setelah penjemuran/oven selesai, serta pantau suhu dan kelembapan bin.</li>
-            <li><strong>Proses <a href="/pengiriman">Pengiriman</a>:</strong> buat pesanan berdasarkan grade dan jumlah bal yang berstatus siap kirim.</li>
-          </ol>
-        </section>
-
         <section class="section-block" aria-labelledby="judul-aturan-grade">
           <div class="section-head">
-            <h2 id="judul-aturan-grade">Aturan Grade, Susut, dan Harga</h2>
+            <h2 id="judul-aturan-grade">Aturan Posisi Daun &amp; Grade (SNI 01-4401-2006)</h2>
           </div>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
+                  <th scope="col">Kode</th>
                   <th scope="col">Posisi Daun</th>
-                  <th scope="col">Grade</th>
+                  <th scope="col">Karakteristik Umum</th>
                   <th scope="col">Susut Fermentasi</th>
                   <th scope="col">Harga / kg</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td>Atas</td>
-                  <td>Grade A</td>
+                  <td><strong>Grade T</strong></td>
+                  <td>Pucuk (<em>Tips</em>)</td>
+                  <td>Daun paling atas, sempit dan tebal</td>
                   <td>15%</td>
+                  <td>Rp 145.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Grade B</strong></td>
+                  <td>Atas (<em>Leafs</em>)</td>
+                  <td>Berisi (<em>body</em> tebal) dan kuat</td>
+                  <td>14%</td>
                   <td>Rp 135.000</td>
                 </tr>
                 <tr>
-                  <td>Tengah</td>
-                  <td>Grade B</td>
+                  <td><strong>Grade C</strong></td>
+                  <td>Tengah (<em>Cutters</em>)</td>
+                  <td>Seimbang ukuran, elastisitas, dan kematangan</td>
                   <td>12%</td>
-                  <td>Rp 105.000</td>
+                  <td>Rp 120.000</td>
                 </tr>
                 <tr>
-                  <td>Bawah</td>
-                  <td>Grade C</td>
+                  <td><strong>Grade X</strong></td>
+                  <td>Kaki (<em>Lugs</em>)</td>
+                  <td>Bagian bawah di atas daun pasir, lebih tipis</td>
                   <td>10%</td>
+                  <td>Rp 95.000</td>
+                </tr>
+                <tr>
+                  <td><strong>Grade P</strong></td>
+                  <td>Pasir (<em>Primings</em>)</td>
+                  <td>Daun paling bawah, lebih pendek dan kurus</td>
+                  <td>8%</td>
                   <td>Rp 75.000</td>
                 </tr>
               </tbody>
@@ -94,53 +100,14 @@
 
         <section class="section-block" aria-labelledby="judul-kadar-bin">
           <div class="section-head">
-            <h2 id="judul-kadar-bin">Standar Kadar Air &amp; Bin Aman</h2>
+            <h2 id="judul-kadar-bin">Syarat Umum Mutu (SNI 01-4401-2006) &amp; Status Pengiriman</h2>
           </div>
           <ul class="rule-list">
-            <li><strong>Kadar Air &gt; 18%:</strong> tindakan <em>Jemur</em>, status awal <code>Proses Jemur</code>.</li>
-            <li><strong>Kadar Air &lt; 12%:</strong> tindakan <em>Oven</em>, status awal <code>Proses Oven</code>.</li>
-            <li><strong>Kadar Air 12% sampai 18%:</strong> tindakan <em>Siap Giling</em>, status awal <code>Siap Giling</code>.</li>
-            <li><strong>Bin Aman:</strong> suhu <strong>25°C sampai 30°C</strong> dan kelembapan <strong>65% sampai 75%</strong>. Di luar rentang ini status bin menjadi <em>Pantau</em>.</li>
+            <li><strong>Kadar Air Maksimal 15% (SNI):</strong> 12%–15% berstatus <em>Siap Giling</em> (dapat dikirim), &gt; 15% perlu <em>Jemur</em>, &lt; 12% perlu <em>Oven</em>.</li>
+            <li><strong>Berat Kemasan Maksimal:</strong> 80 kg per bal (sesuai SNI 01-4401-2006).</li>
+            <li><strong>Syarat Mutu Fisik:</strong> Bebas hama hidup (<em>Lasioderma serricorne</em>), bebas jamur, bebas benda asing, dan bebas bau menyimpang.</li>
+            <li><strong>Status Pengiriman Bal:</strong> hanya dua status, yaitu <code>Belum Dikirim</code> dan <code>Terkirim</code>.</li>
           </ul>
-        </section>
-
-        <section class="section-block" aria-labelledby="judul-akses">
-          <div class="section-head">
-            <h2 id="judul-akses">Hak Akses Peran</h2>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">Halaman</th>
-                  <th scope="col">Admin</th>
-                  <th scope="col">Guest</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Dashboard</td>
-                  <td>Lihat ringkasan dan kondisi bin</td>
-                  <td>Hanya lihat</td>
-                </tr>
-                <tr>
-                  <td>Grading</td>
-                  <td>Lihat daftar dan tambah bal baru</td>
-                  <td>Hanya lihat daftar</td>
-                </tr>
-                <tr>
-                  <td>Inventaris</td>
-                  <td>Cari, ubah status, hapus bal, atur kondisi bin</td>
-                  <td>Hanya cari dan filter</td>
-                </tr>
-                <tr>
-                  <td>Pengiriman</td>
-                  <td>Lihat riwayat dan buat pesanan</td>
-                  <td>Hanya lihat riwayat</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
         </section>
 
         <section class="section-block" aria-labelledby="judul-faq">
@@ -149,18 +116,13 @@
           </div>
 
           <details>
-            <summary>Pengiriman gagal karena stok siap kirim kurang</summary>
-            <p>Pengiriman hanya mengambil bal berstatus <strong>Tersimpan</strong> atau <strong>Siap Giling</strong> pada grade terpilih. Bal yang masih berstatus <em>Proses Jemur</em> atau <em>Proses Oven</em> harus diubah dulu statusnya di halaman <a href="/inventaris">Inventaris</a>.</p>
-          </details>
-
-          <details>
-            <summary>Form tambah, ubah status, atau hapus tidak tampil</summary>
-            <p>Anda sedang berada pada sesi Guest. Klik <strong>Keluar</strong> di kanan atas lalu masuk kembali sebagai Admin.</p>
+            <summary>Mengapa sebagian bal tidak muncul di halaman Pengiriman?</summary>
+            <p>Halaman Pengiriman hanya menampilkan bal bertindakan <strong>Siap Giling</strong> (kadar air 12–15% sesuai batas maksimal SNI 01-4401-2006). Bal yang masih memerlukan <em>Jemur</em> atau <em>Oven</em> belum dapat dikirim.</p>
           </details>
 
           <details>
             <summary>Penyimpanan data</summary>
-            <p>Data bin, bal tembakau, dan pesanan disimpan di database SQLite <code>ourbako.db</code> melalui <code>Database.scala</code>.</p>
+            <p>Data pengguna, bin penyimpanan, dan bal tembakau disimpan di database SQLite <code>ourbako.db</code> melalui <code>Database.scala</code> dan <code>Seeder.scala</code>.</p>
           </details>
         </section>
       </main>

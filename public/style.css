@@ -101,6 +101,10 @@ a {
   flex-direction: column;
   padding: 1.25rem 0.75rem;
   border-right: 1px solid #352a20;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
 }
 
 .brand {
@@ -125,6 +129,10 @@ a {
   flex-direction: column;
   gap: 0.25rem;
   flex: 1;
+}
+
+.nav-bottom {
+  margin-top: auto;
 }
 
 .nav-link {
@@ -608,6 +616,9 @@ code {
   }
 
   .sidebar {
+    position: static;
+    height: auto;
+    overflow-y: visible;
     padding: 0.85rem 1rem;
     border-right: none;
     border-bottom: 1px solid #352a20;
@@ -622,6 +633,10 @@ code {
     flex-direction: row;
     flex-wrap: wrap;
     gap: 0.35rem;
+  }
+
+  .nav-bottom {
+    margin-top: 0;
   }
 
   .nav-link {

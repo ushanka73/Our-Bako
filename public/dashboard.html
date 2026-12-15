@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading">Grading</a></li>
         <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
-        <li><a class="nav-link" href="/helper">Bantuan</a></li>
         <li><a class="nav-link" href="/profil">Profil</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/helper">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -56,43 +56,44 @@
             <p class="metric-value">{{TOTAL_BERAT}}</p>
           </div>
           <div class="metric-cell">
-            <p class="metric-label">Grade A di Bin Aman</p>
-            <p class="metric-value">{{GRADE_A_AMAN}}</p>
+            <p class="metric-label">Bal Siap Giling</p>
+            <p class="metric-value">{{BAL_SIAP_GILING}}</p>
           </div>
           <div class="metric-cell">
-            <p class="metric-label">Total Pesanan</p>
-            <p class="metric-value">{{TOTAL_PESANAN}}</p>
+            <p class="metric-label">Estimasi Nilai Stok</p>
+            <p class="metric-value">{{TOTAL_NILAI}}</p>
           </div>
         </section>
 
         <div class="split-cols">
-          <section class="section-block" aria-labelledby="judul-grade">
+          <section class="section-block" aria-labelledby="judul-tindakan">
             <div class="section-head">
-              <h2 id="judul-grade">Stok per Grade</h2>
+              <h2 id="judul-tindakan">Ringkasan Tindakan Bal</h2>
             </div>
             <ul class="plain-list">
-              {{LIST_GRADE}}
+              {{LIST_TINDAKAN}}
             </ul>
           </section>
 
-          <section class="section-block" aria-labelledby="judul-bin">
+          <section class="section-block" aria-labelledby="judul-grade">
             <div class="section-head">
-              <h2 id="judul-bin">Kondisi Bin Gudang</h2>
-              <span class="field-note">Aman: 25-30°C, 65-75%</span>
+              <h2 id="judul-grade">Stok Grading (SNI 01-4401-2006)</h2>
+              <a class="btn btn-secondary" href="/grading">Ke Halaman Grading</a>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
-                    <th scope="col">Bin</th>
-                    <th scope="col">Terisi / Kapasitas</th>
-                    <th scope="col">Suhu</th>
-                    <th scope="col">Kelembapan</th>
-                    <th scope="col">Status</th>
+                    <th scope="col">Grade</th>
+                    <th scope="col">Posisi Daun</th>
+                    <th scope="col">Jumlah Bal</th>
+                    <th scope="col">Siap Giling</th>
+                    <th scope="col">Berat Akhir</th>
+                    <th scope="col">Estimasi Nilai</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {{ROWS_BIN}}
+                  {{ROWS_GRADE}}
                 </tbody>
               </table>
             </div>

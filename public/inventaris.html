@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading">Grading</a></li>
         <li><a class="nav-link" href="/inventaris" aria-current="page">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
-        <li><a class="nav-link" href="/helper">Bantuan</a></li>
         <li><a class="nav-link" href="/profil">Profil</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/helper">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -32,7 +32,7 @@
 
     <div class="main-area">
       <header class="topbar">
-        <h1>Inventaris &amp; Bin</h1>
+        <h1>Inventaris Gudang</h1>
         <div class="topbar-actions">
           <span class="role-label">{{ROLE_LABEL}}</span>
           <a class="btn btn-secondary" href="/logout">Keluar</a>
@@ -42,13 +42,10 @@
       <main id="konten-utama" class="content">
         <div role="status" aria-live="polite">{{NOTIF}}</div>
 
-        <div class="alert info guest-only">
-          Mode Guest aktif. Anda dapat mencari dan menyaring data, namun perubahan status, hapus bal, dan pengaturan bin hanya tersedia untuk Admin.
-        </div>
-
         <section class="section-block" aria-labelledby="judul-filter">
           <div class="section-head">
             <h2 id="judul-filter">Filter Inventaris</h2>
+            <span class="field-note">Menampilkan data persediaan bal dan penyimpanan bin</span>
           </div>
 
           <form action="/inventaris" method="get" class="filter-bar">
@@ -58,12 +55,23 @@
             </div>
 
             <div class="field">
-              <label for="filter-grade">Grade</label>
+              <label for="filter-grade">Grade (SNI 01-4401-2006)</label>
               <select id="filter-grade" name="grade">
-                <option value="ALL">Semua Grade</option>
-                <option value="Grade A">Grade A</option>
-                <option value="Grade B">Grade B</option>
-                <option value="Grade C">Grade C</option>
+                <option value="ALL"{{SEL_GRADE_ALL}}>Semua Grade</option>
+                <option value="Grade T"{{SEL_GRADE_T}}>Grade T (Pucuk / Tips)</option>
+                <option value="Grade B"{{SEL_GRADE_B}}>Grade B (Atas / Leafs)</option>
+                <option value="Grade C"{{SEL_GRADE_C}}>Grade C (Tengah / Cutters)</option>
+                <option value="Grade X"{{SEL_GRADE_X}}>Grade X (Kaki / Lugs)</option>
+                <option value="Grade P"{{SEL_GRADE_P}}>Grade P (Pasir / Primings)</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filter-status">Status Pengiriman</label>
+              <select id="filter-status" name="status">
+                <option value="ALL"{{SEL_STATUS_ALL}}>Semua Status</option>
+                <option value="Belum Dikirim"{{SEL_STATUS_BELUM}}>Belum Dikirim</option>
+                <option value="Terkirim"{{SEL_STATUS_TERKIRIM}}>Terkirim</option>
               </select>
             </div>
 
@@ -83,12 +91,13 @@
                 <tr>
                   <th scope="col">ID Bal</th>
                   <th scope="col">Asal</th>
+                  <th scope="col">Posisi Daun</th>
                   <th scope="col">Grade</th>
                   <th scope="col">Berat Akhir</th>
                   <th scope="col">Kadar Air</th>
                   <th scope="col">Bin</th>
+                  <th scope="col">Tindakan</th>
                   <th scope="col">Status</th>
-                  <th scope="col" class="admin-only">Aksi</th>
                 </tr>
               </thead>
               <tbody>
@@ -98,36 +107,26 @@
           </div>
         </section>
 
-        <section class="section-block admin-only" aria-labelledby="judul-atur-bin">
+        <section class="section-block" aria-labelledby="judul-bin-inv">
           <div class="section-head">
-            <h2 id="judul-atur-bin">Atur Kondisi Bin</h2>
-            <span class="field-note">Aman: 25-30°C, 65-75%</span>
+            <h2 id="judul-bin-inv">Penyimpanan Bin Gudang</h2>
           </div>
 
-          <form action="/inventaris/bin" method="post">
-            <div class="form-grid">
-              <div class="field">
-                <label for="bin-select">Bin</label>
-                <select id="bin-select" name="bin">
-                  {{OPT_BIN}}
-                </select>
-              </div>
-
-              <div class="field">
-                <label for="bin-suhu">Suhu (°C)</label>
-                <input id="bin-suhu" name="suhu" type="number" step="0.1" value="28.0" required>
-              </div>
-
-              <div class="field">
-                <label for="bin-lembap">Kelembapan (%)</label>
-                <input id="bin-lembap" name="lembap" type="number" min="0" max="100" value="70" required>
-              </div>
-            </div>
-
-            <div class="form-actions">
-              <button type="submit">Simpan Kondisi Bin</button>
-            </div>
-          </form>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Bin</th>
+                  <th scope="col">Jumlah Bal Aktif</th>
+                  <th scope="col">Terisi / Kapasitas</th>
+                  <th scope="col">Sisa Kapasitas</th>
+                </tr>
+              </thead>
+              <tbody>
+                {{ROWS_BIN_INV}}
+              </tbody>
+            </table>
+          </div>
         </section>
       </main>
     </div>
