@@ -20,8 +20,8 @@
         <li><a class="nav-link" href="/grading" aria-current="page">Grading</a></li>
         <li><a class="nav-link" href="/inventaris">Inventaris</a></li>
         <li><a class="nav-link" href="/pengiriman">Pengiriman</a></li>
-        <li><a class="nav-link" href="/profil">Profil</a></li>
-        <li class="nav-bottom"><a class="nav-link" href="/helper">Bantuan</a></li>
+        <li class="nav-bottom"><a class="nav-link" href="/profil">Profil</a></li>
+        <li><a class="nav-link" href="/helper">Bantuan</a></li>
       </ul>
 
       <div class="sidebar-meta">
@@ -59,30 +59,29 @@
 
               <div class="field">
                 <label for="bal-asal">Asal / Petani</label>
-                <input id="bal-asal" name="asal" type="text" required>
+                <input id="bal-asal" name="asal" type="text" required placeholder="Jember">
               </div>
 
               <div class="field">
-                <label for="bal-posisi">Posisi Daun (SNI 01-4401-2006)</label>
+                <label for="bal-posisi">Posisi Daun</label>
                 <select id="bal-posisi" name="posisi">
-                  <option value="Pucuk">T &mdash; Pucuk / Tips (Grade T, susut 15%)</option>
-                  <option value="Atas">B &mdash; Atas / Leafs (Grade B, susut 14%)</option>
-                  <option value="Tengah" selected>C &mdash; Tengah / Cutters (Grade C, susut 12%)</option>
-                  <option value="Kaki">X &mdash; Kaki / Lugs (Grade X, susut 10%)</option>
-                  <option value="Pasir">P &mdash; Pasir / Primings (Grade P, susut 8%)</option>
+                  <option value="Pucuk">T - Pucuk / Tips</option>
+                  <option value="Atas">B - Atas / Leafs</option>
+                  <option value="Tengah" selected>C - Tengah / Cutters</option>
+                  <option value="Kaki">X - Kaki / Lugs</option>
+                  <option value="Pasir">P - Pasir / Primings</option>
                 </select>
               </div>
 
               <div class="field">
                 <label for="bal-berat">Berat Awal (kg)</label>
-                <input id="bal-berat" name="berat" type="number" step="0.01" min="0.01" max="80" required>
-                <span class="field-note">Maksimal 80 kg/bal sesuai SNI 01-4401-2006</span>
+                <input id="bal-berat" name="berat" type="number" step="0.01" min="0.01" max="80" placeholder="80" required>
+                <span class="field-note">Maksimal 80 kg/bal</span>
               </div>
 
               <div class="field">
                 <label for="bal-kadar">Kadar Air (%)</label>
-                <input id="bal-kadar" name="kadar" type="number" step="0.1" min="0" max="100" required>
-                <span class="field-note">SNI maks. 15%: 12–15% Siap Giling, &gt;15% Jemur, &lt;12% Oven</span>
+                <input id="bal-kadar" name="kadar" type="number" step="0.1" min="0" max="100" placeholder="12" required>
               </div>
 
               <div class="field">
