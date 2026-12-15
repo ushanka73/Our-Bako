@@ -1,8 +1,8 @@
 :root {
   --bg-page: #f7f4ee;
-  --bg-surface: #ffffff;
+  --bg-surface: #ffffffea;
   --bg-subtle: #eee9df;
-  --bg-sidebar: #201913;
+  --bg-sidebar: #201913ea;
   --bg-sidebar-hover: #2e241c;
   --ink: #1f1a16;
   --ink-muted: #5c5349;
@@ -10,8 +10,8 @@
   --ink-sidebar-muted: #bfb4a4;
   --line: #d9d1c3;
   --line-strong: #b9ae9c;
-  --accent: #1e5638;
-  --accent-hover: #16402a;
+  --accent: #561e1e;
+  --accent-hover: #401616;
   --accent-active-nav: #d49a45;
   --danger: #9b261d;
   --danger-hover: #781c15;
@@ -44,7 +44,7 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
   line-height: 1.5;
   color: var(--ink);
-  background-color: var(--bg-page);
+  background: linear-gradient(rgba(247, 244, 238, 0.88), rgba(247, 244, 238, 0.92)), url("/img/bg.jpg") center / cover no-repeat fixed;
   accent-color: var(--accent);
 }
 
@@ -87,7 +87,6 @@ a {
   left: 0.75rem;
 }
 
-/* Shell */
 .app-shell {
   display: grid;
   grid-template-columns: 224px minmax(0, 1fr);
@@ -95,7 +94,7 @@ a {
 }
 
 .sidebar {
-  background-color: var(--bg-sidebar);
+  background: linear-gradient(rgba(32, 25, 19, 0.9), rgba(32, 25, 19, 1)), url("/img/bgsidebar.jpg") center / cover no-repeat;
   color: var(--ink-sidebar);
   display: flex;
   flex-direction: column;
@@ -171,7 +170,6 @@ a {
   color: #fffaf2;
 }
 
-/* Main area */
 .main-area {
   display: flex;
   flex-direction: column;
@@ -225,7 +223,6 @@ a {
   max-width: 1180px;
 }
 
-/* Alerts */
 .alert {
   padding: 0.75rem 1rem;
   border-radius: var(--radius);
@@ -252,7 +249,6 @@ a {
   color: var(--warn-ink);
 }
 
-/* Sections without card-slop */
 .section-block {
   padding: 1.25rem 0;
   border-bottom: 1px solid var(--line);
@@ -282,7 +278,6 @@ a {
   font-weight: 700;
 }
 
-/* Dashboard ledger strip */
 .metric-strip {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -354,7 +349,6 @@ a {
   margin-top: 0.4rem;
 }
 
-/* Forms */
 .form-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -417,7 +411,6 @@ select:hover {
   flex: 1 1 200px;
 }
 
-/* Buttons */
 button,
 .btn {
   display: inline-flex;
@@ -464,7 +457,6 @@ button.danger:hover,
   background-color: var(--danger-hover);
 }
 
-/* Tables */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -532,7 +524,6 @@ form.inline button {
   font-size: 0.88rem;
 }
 
-/* Login */
 .login-page {
   position: relative;
   min-height: 100vh;
@@ -549,10 +540,8 @@ form.inline button {
   position: absolute;
   inset: -24px;
   z-index: -2;
-  background-image: url("/login-bg.jpg");
   background-size: cover;
   background-position: center;
-  filter: blur(8px);
 }
 
 .login-page::after {

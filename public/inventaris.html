@@ -44,7 +44,6 @@
         <section class="section-block" aria-labelledby="judul-filter">
           <div class="section-head">
             <h2 id="judul-filter">Filter Inventaris</h2>
-            <span class="field-note">Menampilkan data persediaan bal dan penyimpanan bin</span>
           </div>
 
           <form action="/inventaris" method="get" class="filter-bar">
@@ -54,7 +53,7 @@
             </div>
 
             <div class="field">
-              <label for="filter-grade">Grade (SNI 01-4401-2006)</label>
+              <label for="filter-grade">Grade</label>
               <select id="filter-grade" name="grade">
                 <option value="ALL"{{SEL_GRADE_ALL}}>Semua Grade</option>
                 <option value="Grade T"{{SEL_GRADE_T}}>Grade T (Pucuk / Tips)</option>
