@@ -559,3 +559,205 @@ WARNING: Unmatched cancel notification for request id 13496
 2026.12.15 16:06:11 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 2026.12.15 16:06:11 INFO  compiling our-bako_a3543771e5 (2 scala sources)
 2026.12.15 16:06:12 INFO  time: compiled Our-Bako_a3543771e5 in 1.04s
+2026.12.15 17:19:49 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:19:49 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:19:49 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:19:49 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:19:49 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:19:49 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:19:49 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:19:49 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:19:49 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:19:49 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:19:49 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:19:49 INFO  Deduplicating compilation of Our-Bako_a3543771e5 from bsp client 'scala-cli 1.19.0' (since 4h 53m 33.216s)
+2026.12.15 17:19:49 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:19:50 INFO  time: compiled Our-Bako_a3543771e5 in 1.1s
+2026.12.15 17:51:15 INFO  BSP server: Checking https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/maven-metadata.xml
+2026.12.15 17:51:15 INFO  BSP server: Checked https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/maven-metadata.xml
+2026.12.15 17:51:15 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:51:15 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:51:15 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:51:15 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:51:15 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:51:15 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:51:15 INFO  time: compiled Our-Bako_a3543771e5 in 0.76s
+2026.12.15 17:53:41 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:53:41 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:53:41 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:53:41 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:53:41 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:53:41 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:53:41 INFO  time: compiled Our-Bako_a3543771e5 in 0.79s
+2026.12.15 17:55:32 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:55:32 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:55:32 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:55:32 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:55:32 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:55:32 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:55:32 INFO  time: compiled Our-Bako_a3543771e5 in 0.36s
+2026.12.15 17:59:53 INFO  no build target found for D:\2 Kodingan\Our-Bako\Seeder.scala. Using presentation compiler with project's scala-library version: 3.3.4
+2026.12.15 17:59:53 WARN  no build target for: D:\2 Kodingan\Our-Bako\Seeder.scala
+2026.12.15 17:59:54 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:59:54 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:59:54 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:59:54 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:59:54 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 17:59:54 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 17:59:54 INFO  time: compiled Our-Bako_a3543771e5 in 55ms
+2026.12.15 17:59:55 INFO  time: indexed workspace in 1.24s
+2026.12.15 17:59:56 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 17:59:56 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 17:59:56 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 17:59:56 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 17:59:56 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:00:19 INFO  Created report: Optional[file:///D:/2%20Kodingan/Our-Bako/Seeder.scala]
+2026.12.15 18:00:19 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "D:\2 Kodingan\Our-Bako\.metals\.reports\metals-full\2026-12-15\r_empty-definition_(Our-Bako_5fa3543771e5)_18-00-19-395.md")
+2026.12.15 18:00:19 INFO  empty definition using pc, found symbol in pc: `<none>`. (full report at: "D:\2 Kodingan\Our-Bako\.metals\.reports\metals-full\2026-12-15\r_empty-definition_(Our-Bako_5fa3543771e5)_18-00-19-395.md")
+2026.12.15 18:00:20 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 18:00:20 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 18:00:20 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 18:00:20 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 18:00:20 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:00:20 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 18:00:20 INFO  time: compiled Our-Bako_a3543771e5 in 0.11s
+2026.12.15 18:01:51 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 18:01:51 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 18:01:51 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 18:01:51 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 18:01:51 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:01:51 INFO  compiling our-bako_a3543771e5 (3 scala sources)
+2026.12.15 18:01:52 INFO  time: compiled Our-Bako_a3543771e5 in 1.17s
+2026.12.15 18:07:11 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 18:07:11 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 18:07:11 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 18:07:11 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 18:07:11 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:07:11 INFO  compiling our-bako_a3543771e5 (3 scala sources)
+2026.12.15 18:07:13 INFO  time: compiled Our-Bako_a3543771e5 in 1.09s
+2026.12.15 18:07:13 INFO  BSP server: [hint] .\main.scala:3:15
+2026.12.15 18:07:13 INFO  BSP server: [hint] "sqlite-jdbc is outdated, update to 3.55.0.0"
+2026.12.15 18:07:13 INFO  BSP server: [hint]      sqlite-jdbc 3.47.1.0 -> org.xerial:sqlite-jdbc:3.55.0.0
+2026.12.15 18:07:13 INFO  BSP server: [hint] //> using dep org.xerial:sqlite-jdbc:3.47.1.0
+2026.12.15 18:07:13 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:16:07 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\Database.scala
+2026.12.15 18:18:41 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\Database.scala
+2026.12.15 18:18:45 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\Database.scala
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-parent/2.0.16/slf4j-parent-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/junit/junit-bom/5.12.2/junit-bom-5.12.2.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-parent/2.0.16/slf4j-parent-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-bom/2.0.16/slf4j-bom-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-bom/2.0.16/slf4j-bom-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.pom
+2026.12.15 18:19:36 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\Database.scala
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16-sources.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16-sources.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0-sources.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16-sources.jar
+2026.12.15 18:19:35 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/2.0.16/slf4j-nop-2.0.16.jar
+2026.12.15 18:19:36 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\Database.scala
+2026.12.15 18:19:36 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-api/2.0.16/slf4j-api-2.0.16-sources.jar
+2026.12.15 18:19:37 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0.jar
+2026.12.15 18:19:37 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/xerial/sqlite-jdbc/3.55.0.0/sqlite-jdbc-3.55.0.0-sources.jar
+2026.12.15 18:19:37 INFO  BSP server: Downloading https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/maven-metadata.xml
+2026.12.15 18:19:37 INFO  BSP server: Downloaded https://repo1.maven.org/maven2/org/slf4j/slf4j-nop/maven-metadata.xml
+2026.12.15 18:19:37 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:19:37 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:19:37 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:19:37 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:19:37 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:19:38 INFO  Cancelling compilation on scala-cli server
+2026.12.15 18:19:38 INFO  compiling our-bako_a3543771e5 (3 scala sources)
+2026.12.15 18:19:40 INFO  time: compiled Our-Bako_a3543771e5 in 1.28s
+2026.12.15 18:19:40 INFO  time: indexed workspace in 2s
+2026.12.15 18:19:41 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:19:41 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:19:41 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:19:41 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:19:41 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:38:58 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:38:58 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:38:58 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:38:58 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:38:58 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:38:58 INFO  compiling our-bako_a3543771e5 (3 scala sources)
+2026.12.15 18:39:00 INFO  time: compiled Our-Bako_a3543771e5 in 1.22s
+2026.12.15 18:39:00 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:39:00 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:39:00 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:39:00 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:39:00 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:44:07 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:44:07 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:44:07 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:44:07 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:44:07 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:44:07 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 18:44:07 INFO  time: compiled Our-Bako_a3543771e5 in 0.86s
+2026.12.15 18:53:29 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\main.scala
+2026.12.15 18:54:27 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\main.scala
+2026.12.15 18:54:32 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\main.scala
+2026.12.15 18:54:41 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\main.scala
+2026.12.15 18:54:42 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:54:42 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:54:42 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:54:42 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:54:42 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 18:54:42 INFO  compiling our-bako_a3543771e5 (3 scala sources)
+2026.12.15 18:54:42 WARN  Could not load snapshot text for D:\2 Kodingan\Our-Bako\main.scala
+2026.12.15 18:54:43 INFO  time: compiled Our-Bako_a3543771e5 in 1.14s
+2026.12.15 18:54:43 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 18:54:43 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 18:54:43 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 18:54:43 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 18:54:43 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 19:35:16 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 19:35:16 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 19:35:16 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 19:35:16 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 19:35:16 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 19:35:16 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 19:35:16 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 19:35:16 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 19:35:16 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 19:35:16 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 19:35:16 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 19:35:16 INFO  Deduplicating compilation of Our-Bako_a3543771e5 from bsp client 'scala-cli 1.19.0' (since 7h 8m 59.719s)
+2026.12.15 19:35:16 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 19:35:16 INFO  time: compiled Our-Bako_a3543771e5 in 0.89s
+2026.12.15 20:03:23 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 20:03:23 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 20:03:23 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 20:03:23 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 20:03:23 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 20:03:23 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 20:03:23 INFO  time: compiled Our-Bako_a3543771e5 in 0.92s
+2026.12.15 20:07:47 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 20:07:47 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 20:07:47 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 20:07:47 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 20:07:47 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 20:07:47 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 20:07:48 INFO  time: compiled Our-Bako_a3543771e5 in 1.05s
+2026.12.15 20:23:49 INFO  BSP server: [hint] .\main.scala:4:15
+2026.12.15 20:23:49 INFO  BSP server: [hint] "slf4j-nop is outdated, update to 2.0.20"
+2026.12.15 20:23:49 INFO  BSP server: [hint]      slf4j-nop 2.0.16 -> org.slf4j:slf4j-nop:2.0.20
+2026.12.15 20:23:49 INFO  BSP server: [hint] //> using dep org.slf4j:slf4j-nop:2.0.16
+2026.12.15 20:23:49 INFO  BSP server: [hint]               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+2026.12.15 20:23:49 INFO  compiling our-bako_a3543771e5 (1 scala source)
+2026.12.15 20:23:49 INFO  time: compiled Our-Bako_a3543771e5 in 0.78s
+2026.12.15 20:47:50 INFO  Shutting down server
+2026.12.15 20:47:50 INFO  Memory monitor stopped
+2026.12.15 20:47:50 INFO  shutting down Metals
+2026.12.15 20:47:51 INFO  Shut down connection with build server.
+2026.12.15 20:47:50 INFO  Exiting server
