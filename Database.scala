@@ -30,7 +30,6 @@ object Database:
                 st.execute("CREATE TABLE IF NOT EXISTS bal (id TEXT PRIMARY KEY, berat_awal REAL, kadar_air REAL, posisi_daun TEXT, grade TEXT, loss_rate REAL, berat_akhir REAL, tindakan TEXT, asal TEXT, bin_id TEXT, status TEXT)")
                 st.execute("CREATE TABLE IF NOT EXISTS users (username TEXT PRIMARY KEY, password TEXT, role TEXT)")
 
-                // Bersihkan data bal lama (format Grade A lama) agar diganti data SNI 01-4401-2006
                 val adaFormatLama = Using.resource(
                     st.executeQuery("SELECT COUNT(*) FROM bal WHERE grade = 'Grade A'")
                 )(rs => rs.next() && rs.getInt(1) > 0)

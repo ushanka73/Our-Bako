@@ -1,6 +1,5 @@
 object Seeder:
     def jalankan(): Unit =
-        // 1. Seeder User (username, password, dan role)
         val dataUserAwal = List(
             UserData(username = "admin",  password = "admin123",  role = "admin"),
             UserData(username = "hayden", password = "hayden123", role = "admin"),
@@ -9,7 +8,6 @@ object Seeder:
         )
         dataUserAwal.foreach(Database.simpanUser)
 
-        // 2. Seeder Bin Penyimpanan (hanya ID dan kapasitas)
         val dataBinAwal = List(
             BinGudang("B1", 5000.0),
             BinGudang("B2", 5000.0),
@@ -18,7 +16,6 @@ object Seeder:
         )
         dataBinAwal.foreach(Database.simpanBin)
 
-        // 3. Seeder Data Bal sesuai SNI 01-4401-2006 (5 posisi daun: Pucuk/T, Atas/B, Tengah/C, Kaki/X, Pasir/P; berat <= 80 kg; kadar air maks. 15%)
         val idSudahAda = Database.semuaBal().map(_.id).toSet
         val dataBalAwal = List(
             (Balbako("BL-001", 76.0, 14.2, "Pucuk"),  "Pak Suryo - Ambulu",       "B1"),

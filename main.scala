@@ -9,7 +9,6 @@ import java.net.{URLDecoder, URLEncoder}
 import java.time.Instant
 
 object Sistembalbako:
-    // Klasifikasi Posisi Daun SNI 01-4401-2006: T (Pucuk), B (Atas), C (Tengah), X (Kaki), P (Pasir)
     val daftarGradeSNI: List[(String, String)] = List(
         "Grade T" -> "Pucuk (Tips)",
         "Grade B" -> "Atas (Leafs)",
@@ -36,7 +35,6 @@ object Sistembalbako:
 
     val ambilkadarair: Balbako => Double = _.kadarair
 
-    // Syarat umum mutu SNI 01-4401-2006: kadar air maksimal 15%
     val tentindakan: Double => String = kadar =>
         if kadar > 15.0 then "Jemur"
         else if kadar < 12.0 then "Oven"
@@ -74,11 +72,9 @@ object Sistembalbako:
     def saringbal(list: List[BalData], predikat: BalData => Boolean): List[BalData] =
         list.filter(predikat)
 
-    // Bal dengan tindakan Siap Giling yang boleh masuk ke proses pengiriman
     def balSiapGiling(balList: List[BalData]): List[BalData] =
         balList.filter(_.tindakan == "Siap Giling")
 
-    // Function Chaining: flatMap -> filter -> map -> sum
     def beratSiapKirimDiBin(bins: List[BinGudang], balList: List[BalData]): Double =
         bins.flatMap(bin => balList.filter(b => b.binId == bin.id && b.tindakan == "Siap Giling" && b.status == "Belum Dikirim"))
             .map(_.beratAkhir).sum
