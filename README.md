@@ -90,3 +90,6 @@ Pastikan perangkat Anda telah terinstal:
   - `> 18%` → **Diperlukan Penjemuran**
   - `< 12%` → **Diperlukan Proses Oven**
   - `12% – 18%` → **Siap Digiling** (kadar air ideal)
+
+horeee selesai
+
